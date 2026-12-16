@@ -7,6 +7,13 @@ Welcome to my GitHub portfolio! I'm a second-year B.E. Computer Science and Engi
 I enjoy learning new technologies, building practical projects, and exploring the world of software development.
 
 ---
+<p align="center">
+  <a href="https://sujith-s05.github.io/">
+    <img src="https://img.shields.io/badge/🌐_VISIT_MY_PORTFOLIO-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit My Portfolio">
+  </a>
+</p>
+
+
 
 ## 🚀 About Me
 
