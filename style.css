@@ -992,7 +992,6 @@ button {
 }
 
 /* SCROLL REVEAL */
-
 .reveal {
     opacity: 1;
     transform: none;
@@ -1004,10 +1003,6 @@ button {
     transform: none;
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
 
 /* ACCESSIBILITY */
 
