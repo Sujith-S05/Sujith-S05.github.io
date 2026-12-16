@@ -1,142 +1,308 @@
-// SUJITH S — PORTFOLIO INTERACTIONS
 
-// Mobile navigation
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+// =====================================
+// SUJITH S. - PORTFOLIO JAVASCRIPT
+// =====================================
 
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+
+// 1. MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+const navLinks = document.querySelectorAll(".nav-link");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("open");
+
     menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-  });
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+});
 
-  navLinks.querySelectorAll("a").forEach((link) => {
+navLinks.forEach(link => {
     link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
+        navMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
     });
-  });
-}
+});
 
-// Light and dark theme
-const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
+
+// 2. LIGHT / DARK THEME
+
+const themeToggle = document.getElementById("theme-toggle");
 const savedTheme = localStorage.getItem("portfolio-theme");
 
-if (savedTheme === "dark") {
-  document.body.classList.add("dark-theme");
-}
+const systemPrefersDark = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+).matches;
 
-function updateThemeButton() {
-  const isDark = document.body.classList.contains("dark-theme");
-  if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
-  if (themeToggle) {
-    themeToggle.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light theme" : "Switch to dark theme"
+let currentTheme =
+    savedTheme || (systemPrefersDark ? "dark" : "light");
+
+function applyTheme(theme) {
+    document.body.classList.toggle(
+        "dark-theme",
+        theme === "dark"
     );
-  }
-}
 
-updateThemeButton();
+    themeToggle.textContent =
+        theme === "dark" ? "☀" : "☾";
 
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark-theme");
-    const theme = document.body.classList.contains("dark-theme") ? "dark" : "light";
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark"
+            ? "Switch to light theme"
+            : "Switch to dark theme"
+    );
+
     localStorage.setItem("portfolio-theme", theme);
-    updateThemeButton();
-  });
+    currentTheme = theme;
 }
 
-// Typing animation
-const typedRole = document.getElementById("typedRole");
+applyTheme(currentTheme);
+
+themeToggle.addEventListener("click", () => {
+    const nextTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(nextTheme);
+});
+
+
+// 3. TYPING ANIMATION
+
+const typingElement = document.getElementById("typing-text");
+
 const roles = [
-  "Software Developer",
-  "Full Stack Enthusiast",
-  "Computer Science Student",
-  "Technology Explorer"
+    "Full Stack Developer",
+    "Software Developer",
+    "Computer Science Student",
+    "Technology Enthusiast"
 ];
 
 let roleIndex = 0;
-let letterIndex = 0;
+let characterIndex = 0;
 let deleting = false;
 
-function typeRole() {
-  if (!typedRole) return;
+function typeAnimation() {
+    const currentRole = roles[roleIndex];
 
-  const currentRole = roles[roleIndex];
+    if (deleting) {
+        characterIndex--;
+    } else {
+        characterIndex++;
+    }
 
-  if (deleting) {
-    letterIndex--;
-  } else {
-    letterIndex++;
-  }
+    typingElement.textContent =
+        currentRole.substring(0, characterIndex);
 
-  typedRole.textContent = currentRole.substring(0, letterIndex);
+    let speed = deleting ? 45 : 90;
 
-  let delay = deleting ? 45 : 85;
+    if (!deleting && characterIndex === currentRole.length) {
+        deleting = true;
+        speed = 1300;
+    }
 
-  if (!deleting && letterIndex === currentRole.length) {
-    deleting = true;
-    delay = 1300;
-  } else if (deleting && letterIndex === 0) {
-    deleting = false;
-    roleIndex = (roleIndex + 1) % roles.length;
-    delay = 350;
-  }
+    if (deleting && characterIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 350;
+    }
 
-  window.setTimeout(typeRole, delay);
+    setTimeout(typeAnimation, speed);
 }
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  typeRole();
-} else if (typedRole) {
-  typedRole.textContent = roles[0];
+    typeAnimation();
+} else {
+    typingElement.textContent = roles[0];
 }
 
-// Project filters
-const filterButtons = document.querySelectorAll(".filter-button");
+
+// 4. PROJECT FILTERING
+
+const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
+filterButtons.forEach(button => {
 
-    const selectedFilter = button.dataset.filter;
+    button.addEventListener("click", () => {
 
-    projectCards.forEach((card) => {
-      const matches =
-        selectedFilter === "all" || card.dataset.category === selectedFilter;
-      card.classList.toggle("is-hidden", !matches);
+        const selectedFilter = button.dataset.filter;
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        projectCards.forEach(card => {
+
+            const category = card.dataset.category;
+
+            const shouldShow =
+                selectedFilter === "all" ||
+                selectedFilter === category;
+
+            card.classList.toggle("hidden", !shouldShow);
+
+        });
+
     });
-  });
+
 });
 
-// Scroll reveal
-const revealItems = document.querySelectorAll(".reveal");
 
-if ("IntersectionObserver" in window &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+// 5. SCROLL REVEAL ANIMATIONS
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.12
+    }
+);
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+// 6. BACK TO TOP BUTTON
+
+const backToTop = document.getElementById("back-to-top");
+
+window.addEventListener("scroll", () => {
+
+    backToTop.classList.toggle(
+        "visible",
+        window.scrollY > 400
+    );
+
+});
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
-  }, { threshold: 0.12 });
 
-  revealItems.forEach((item) => revealObserver.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("visible"));
-}
+});
 
-// Current year
-const currentYear = document.getElementById("currentYear");
-if (currentYear) {
-  currentYear.textContent = new Date().getFullYear();
-}
+
+// 7. ACTIVE NAVIGATION ON SCROLL
+
+const sections = document.querySelectorAll("main section[id]");
+
+const sectionObserver = new IntersectionObserver(
+    entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                navLinks.forEach(link => {
+                    link.classList.remove("active");
+                });
+
+                const activeLink = document.querySelector(
+                    `.nav-link[href="#${entry.target.id}"]`
+                );
+
+                if (activeLink) {
+                    activeLink.classList.add("active");
+                }
+
+            }
+
+        });
+
+    },
+    {
+        rootMargin: "-35% 0px -55% 0px"
+    }
+);
+
+sections.forEach(section => {
+    sectionObserver.observe(section);
+});
+
+
+// 8. CONTACT FORM
+
+const contactForm = document.getElementById("contact-form");
+const formNote = document.getElementById("form-note");
+
+contactForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+        formNote.textContent = "Please complete all fields.";
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formNote.textContent = "Please enter a valid email address.";
+        return;
+    }
+
+    const recipient = "sujithselvaraj2316@gmail.com";
+
+    const emailSubject = encodeURIComponent(subject);
+
+    const emailBody = encodeURIComponent(
+        `Name: ${name}\n` +
+        `Email: ${email}\n\n` +
+        `Message:\n${message}`
+    );
+
+    const mailtoLink =
+        `mailto:${recipient}?subject=${emailSubject}&body=${emailBody}`;
+
+    formNote.textContent =
+        "Opening your email application...";
+
+    window.location.href = mailtoLink;
+
+});
+
+
+// 9. AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// 10. CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", event => {
+
+    const clickedInsideMenu = navMenu.contains(event.target);
+    const clickedToggle = menuToggle.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedToggle) {
+        navMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+});
