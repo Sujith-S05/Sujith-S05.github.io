@@ -1,54 +1,70 @@
-# Sujith S — Personal Portfolio
+# 👋 Hi, I'm Sujith S.
 
-A clean, responsive personal portfolio website built with HTML, CSS and JavaScript.
+### 💻 Computer Science Engineering Student | Aspiring Full Stack Developer
 
-## Live Website
+Welcome to my GitHub portfolio! I'm a second-year B.E. Computer Science and Engineering student at **Madras Institute of Technology (MIT), Anna University, Chennai**.
 
-After enabling GitHub Pages, the website will be available at:
-
-**https://Sujith-S05.github.io**
-
-## Features
-
-- Responsive layout for desktop, tablet and mobile
-- Light and dark theme toggle
-- Animated role text
-- Project category filters
-- Scroll reveal animations
-- Mobile navigation menu
-- About, skills, projects, education and contact sections
-
-## Technologies
-
-- HTML5
-- CSS3
-- JavaScript
-- Google Fonts
-
-## Run Locally
-
-1. Download or clone this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in your browser, or use the Live Server extension.
-
-## Personalise Before Publishing
-
-- Update the email placeholder `YOUR_EMAIL@example.com` in `index.html`.
-- Add your resume as `assets/resume.pdf` if you want to provide a downloadable resume link.
-- Add project repository links when the repositories are ready.
-- Add verified certificates and achievements when available.
-- Review the skills list and keep only technologies you can discuss confidently.
-
-## Deploy with GitHub Pages
-
-1. Open the repository **Settings**.
-2. Select **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`.
-5. Click **Save**.
-
-Your site will be published at `https://Sujith-S05.github.io`.
+I enjoy learning new technologies, building practical projects, and exploring the world of software development.
 
 ---
 
-Designed and developed by **Sujith S**.
+## 🚀 About Me
+
+- 🎓 Pursuing B.E. Computer Science and Engineering at MIT, Anna University.
+- 💻 Interested in Full Stack Development and Software Engineering.
+- 🌱 Currently exploring React, Angular, Node.js and MongoDB.
+- 🔭 Building projects to improve my development skills.
+- 🎯 Aspiring to become a skilled Software Developer.
+
+## 🛠️ Technologies & Tools
+
+**Frontend:** HTML5, CSS3, JavaScript, React, Angular
+
+**Backend:** Python, FastAPI, Node.js, Express.js
+
+**Database:** MySQL, PostgreSQL, MongoDB
+
+**Programming:** C, C++, Java, Python
+
+**Tools:** Git, GitHub, VS Code
+
+## 📂 Featured Projects
+
+### 1. CivicCare
+Smart Community Issue Reporting and Management System.
+
+- Python
+- FastAPI
+- PostgreSQL
+- Tailwind CSS
+
+[View Project](https://github.com/Sujith-S05/Civic-care-)
+
+### 2. Full Stack Technologies
+A learning journal documenting my full-stack development journey, exercises and practical implementations.
+
+[View Repository](https://github.com/Sujith-S05/Full-Stack-Technologies)
+
+### 3. Smart Sericulture Management
+An upcoming project exploring digital solutions for sericulture management.
+
+---
+
+## 📊 GitHub Statistics
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Sujith-S05&show_icons=true&theme=tokyonight)
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Sujith-S05&layout=compact&theme=tokyonight)
+
+---
+
+## 🌐 Connect With Me
+
+- **GitHub:** [Sujith-S05](https://github.com/Sujith-S05)
+- **LinkedIn:** [sujith14s](https://linkedin.com/in/sujith14s)
+- **Email:** [sujithselvaraj2316@gmail.com](mailto:sujithselvaraj2316@gmail.com)
+- **Portfolio:** [Visit My Portfolio](https://sujith-s05.github.io/)
+
+---
+
+⭐ *Thanks for visiting my portfolio! Keep learning, building and growing.*
