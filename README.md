@@ -1,52 +1,54 @@
-# Sujith-S05.github.io
+# Sujith S — Personal Portfolio
 
-# Sujith S | Personal Portfolio
+A clean, responsive personal portfolio website built with HTML, CSS and JavaScript.
 
-Welcome to my personal portfolio repository!
+## Live Website
 
-I am Sujith S, a second-year B.E. Computer Science and Engineering student at Madras Institute of Technology, Anna University.
+After enabling GitHub Pages, the website will be available at:
 
-## About Me
+**https://Sujith-S05.github.io**
 
-- Computer Science Engineering Student
-- Aspiring Software Developer
-- Interested in Full Stack Development
-- Passionate about learning new technologies
+## Features
 
-## Technical Skills
+- Responsive layout for desktop, tablet and mobile
+- Light and dark theme toggle
+- Animated role text
+- Project category filters
+- Scroll reveal animations
+- Mobile navigation menu
+- About, skills, projects, education and contact sections
 
-- C and C++
-- Java
-- HTML, CSS and JavaScript
-- Angular
-- Node.js
-- MongoDB
-- Git and GitHub
-- Python and SQL
+## Technologies
 
-## Projects
+- HTML5
+- CSS3
+- JavaScript
+- Google Fonts
 
-1. CivicCare – Community Issue Reporting System
-2. Full Stack Technologies – Learning Journal
-3. Sericulture Management System – Planned Project
+## Run Locally
 
-## Education
+1. Download or clone this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in your browser, or use the Live Server extension.
 
-**Madras Institute of Technology, Anna University**
+## Personalise Before Publishing
 
-B.E. Computer Science and Engineering
+- Update the email placeholder `YOUR_EMAIL@example.com` in `index.html`.
+- Add your resume as `assets/resume.pdf` if you want to provide a downloadable resume link.
+- Add project repository links when the repositories are ready.
+- Add verified certificates and achievements when available.
+- Review the skills list and keep only technologies you can discuss confidently.
 
-2025 – Present
+## Deploy with GitHub Pages
 
-## Connect With Me
+1. Open the repository **Settings**.
+2. Select **Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch `main` and folder `/ (root)`.
+5. Click **Save**.
 
-- GitHub: https://github.com/Sujith-S05
-- LinkedIn: https://linkedin.com/in/sujith14s
-
-## Live Portfolio
-
-https://Sujith-S05.github.io
+Your site will be published at `https://Sujith-S05.github.io`.
 
 ---
 
-© 2026 Sujith S. All Rights Reserved.
+Designed and developed by **Sujith S**.

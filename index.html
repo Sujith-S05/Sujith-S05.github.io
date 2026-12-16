@@ -1,175 +1,285 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sujith S - Computer Science Engineering Student and Aspiring Software Developer">
-    <title>Sujith S | Developer Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sujith S — Computer Science Engineering student and aspiring software developer. Explore my skills, projects and learning journey.">
+  <meta name="theme-color" content="#f7f9ff">
+  <title>Sujith S | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-    <nav class="navbar">
-        <a href="#" class="logo">Sujith<span>.</span></a>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Sujith home">sujith<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Toggle theme">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+      </div>
     </nav>
-</header>
+  </header>
 
-<main>
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <p class="intro">HELLO, I'M</p>
-            <h1>Sujith S</h1>
-            <h2>Computer Science Engineering Student</h2>
-            <p class="hero-description">
-                Aspiring Software Developer | Full Stack Development Enthusiast
-            </p>
-            <p class="hero-text">
-                I enjoy learning new technologies, building practical projects
-                and transforming ideas into meaningful digital solutions.
-            </p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn">Explore My Work</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
+  <main id="main">
+    <section class="hero section-shell" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="availability"><span class="availability-dot"></span> OPEN TO LEARNING & COLLABORATION</div>
+          <p class="eyebrow">HELLO, I'M</p>
+          <h1>Sujith <span>S.</span></h1>
+          <h2 class="hero-role">An aspiring <span id="typedRole">Software Developer</span><span class="cursor">|</span></h2>
+          <p class="hero-description">
+            I'm a Computer Science Engineering student who enjoys exploring technology,
+            solving problems and turning ideas into useful digital experiences.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+            <a class="button button-secondary" href="#contact">Get in touch</a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/Sujith-S05" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://linkedin.com/in/sujith14s" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" aria-label="Developer illustration">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="code-card">
+            <div class="code-card-top"><span></span><span></span><span></span><small>developer.js</small></div>
+            <div class="code-lines">
+              <p><i>01</i> <b>const</b> developer = {</p>
+              <p><i>02</i> &nbsp; name: <em>"Sujith"</em>,</p>
+              <p><i>03</i> &nbsp; field: <em>"Computer Science"</em>,</p>
+              <p><i>04</i> &nbsp; interests: [</p>
+              <p><i>05</i> &nbsp;&nbsp; <em>"Web Development"</em>,</p>
+              <p><i>06</i> &nbsp;&nbsp; <em>"Problem Solving"</em></p>
+              <p><i>07</i> &nbsp; ],</p>
+              <p><i>08</i> &nbsp; learning: <strong>true</strong></p>
+              <p><i>09</i> };</p>
+              <p class="code-comment"><i>10</i> // Always keep building.</p>
             </div>
+          </div>
+          <div class="floating-tag tag-top">{" "} &lt;/&gt; Code</div>
+          <div class="floating-tag tag-bottom">✦ Keep learning</div>
         </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
     </section>
 
-    <section id="about" class="section">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-            <p>
-                I am Sujith S, a second-year Bachelor of Engineering student
-                specializing in Computer Science and Engineering at Madras
-                Institute of Technology, Anna University.
-            </p>
-            <p>
-                I am passionate about software development, web technologies,
-                problem-solving and exploring emerging technologies.
-                Currently, I am strengthening my programming fundamentals
-                and learning Full Stack Development.
-            </p>
-            <p>
-                My goal is to become a skilled software developer by gaining
-                practical experience, developing innovative projects and
-                continuously improving my technical knowledge.
-            </p>
+    <section class="section container" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>Curious mind. <span>Builder's mindset.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm Sujith S, a second-year B.E. Computer Science and Engineering student
+            at <strong>Madras Institute of Technology, Anna University</strong>.
+          </p>
+          <p>
+            I'm building my foundation in programming and web technologies while
+            exploring full-stack development. I enjoy learning by doing — creating
+            projects, experimenting with tools and improving through each challenge.
+          </p>
+          <p>
+            My current goal is to grow as a software developer, gain practical experience
+            and contribute to meaningful technology projects.
+          </p>
+          <a class="text-link" href="#contact">Let's connect <span>→</span></a>
         </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <span class="stat-icon">⌘</span>
+            <strong>Computer Science</strong>
+            <small>Academic foundation</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">✳</span>
+            <strong>Learning by building</strong>
+            <small>Practical approach</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">↗</span>
+            <strong>Always improving</strong>
+            <small>Growth mindset</small>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="skills" class="section">
-        <h2 class="section-title">Technical Skills</h2>
-
+    <section class="section section-soft" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">WHAT I WORK WITH</p>
+          <h2>My <span>technical toolkit.</span></h2>
+          <p class="section-intro">Technologies I'm learning and using as I build my development skills.</p>
+        </div>
         <div class="skills-grid">
-            <div class="skill-card">C</div>
-            <div class="skill-card">C++</div>
-            <div class="skill-card">Java</div>
-            <div class="skill-card">HTML5</div>
-            <div class="skill-card">CSS3</div>
-            <div class="skill-card">JavaScript</div>
-            <div class="skill-card">Angular</div>
-            <div class="skill-card">Node.js</div>
-            <div class="skill-card">MongoDB</div>
-            <div class="skill-card">Git & GitHub</div>
-            <div class="skill-card">Python</div>
-            <div class="skill-card">SQL</div>
+          <article class="skill-group reveal">
+            <div class="skill-group-icon">⌨</div>
+            <h3>Programming</h3>
+            <div class="skill-tags"><span>C</span><span>C++</span><span>Java</span><span>Python</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <div class="skill-group-icon">▧</div>
+            <h3>Frontend</h3>
+            <div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Angular</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <div class="skill-group-icon">⌘</div>
+            <h3>Backend & Database</h3>
+            <div class="skill-tags"><span>FastAPI</span><span>Node.js</span><span>MongoDB</span><span>PostgreSQL</span><span>SQL</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <div class="skill-group-icon">⚙</div>
+            <h3>Tools</h3>
+            <div class="skill-tags"><span>Git</span><span>GitHub</span><span>VS Code</span></div>
+          </article>
         </div>
-        <p class="note">Skills currently being learned and developed.</p>
+        <p class="skills-note">Skill list reflects my current learning journey; proficiency grows with practice and projects.</p>
+      </div>
     </section>
 
-    <section id="projects" class="section">
-        <h2 class="section-title">My Projects</h2>
+    <section class="section container" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow">THINGS I'M BUILDING</p>
+        <h2>Featured <span>projects.</span></h2>
+        <p class="section-intro">A selection of academic, practice and planned projects.</p>
+      </div>
 
-        <div class="projects-grid">
+      <div class="project-filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter-button active" data-filter="all">All</button>
+        <button class="filter-button" data-filter="web">Web</button>
+        <button class="filter-button" data-filter="backend">Backend</button>
+        <button class="filter-button" data-filter="learning">Learning</button>
+      </div>
 
-            <div class="project-card">
-                <h3>CivicCare</h3>
-                <p>
-                    A smart community issue reporting and management system
-                    that allows citizens to report local problems and helps
-                    administrators manage complaints and track their status.
-                </p>
-                <p class="tech">FastAPI | PostgreSQL | Tailwind CSS</p>
-                <a href="https://github.com/" target="_blank">View Project →</a>
+      <div class="projects-grid">
+        <article class="project-card reveal" data-category="backend">
+          <div class="project-visual civic-visual"><span class="visual-symbol">◎</span><span class="visual-label">COMMUNITY • TECHNOLOGY</span></div>
+          <div class="project-content">
+            <div class="project-meta"><span>01 / PROJECT</span><span class="project-status">In development</span></div>
+            <h3>CivicCare</h3>
+            <p>A community issue reporting and management concept designed to help citizens submit local concerns and track their progress.</p>
+            <div class="project-tech"><span>FastAPI</span><span>PostgreSQL</span><span>Tailwind CSS</span></div>
+            <span class="project-link project-link-muted">Project details coming soon</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="learning">
+          <div class="project-visual journal-visual"><span class="visual-symbol">▤</span><span class="visual-label">LEARN • BUILD • DOCUMENT</span></div>
+          <div class="project-content">
+            <div class="project-meta"><span>02 / LEARNING JOURNAL</span><span class="project-status">Ongoing</span></div>
+            <h3>Full Stack Technologies</h3>
+            <p>A weekly learning journal documenting full-stack fundamentals, development tools, technologies and practical exercises.</p>
+            <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub</span></div>
+            <a class="project-link" href="https://github.com/Sujith-S05/Full-Stack-Technologies" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="web">
+          <div class="project-visual silk-visual"><span class="visual-symbol">✳</span><span class="visual-label">AGRICULTURE • DIGITAL</span></div>
+          <div class="project-content">
+            <div class="project-meta"><span>03 / CONCEPT</span><span class="project-status status-planned">Planned</span></div>
+            <h3>Sericulture Management</h3>
+            <p>A planned digital platform concept to organize sericulture activities and make useful farming information easier to manage.</p>
+            <div class="project-tech"><span>Web Development</span><span>Database</span></div>
+            <span class="project-link project-link-muted">Coming soon</span>
+          </div>
+        </article>
+      </div>
+      <p class="project-disclaimer">Some projects are works in progress or concepts. More details and source-code links will be added as they become available.</p>
+    </section>
+
+    <section class="section section-soft" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">MY LEARNING PATH</p>
+          <h2>Education & <span>growth.</span></h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date">2025 — Present</div>
+            <div class="timeline-card">
+              <span class="timeline-type">UNDERGRADUATE</span>
+              <h3>B.E. Computer Science and Engineering</h3>
+              <p class="timeline-place">Madras Institute of Technology · Anna University</p>
+              <p>Currently pursuing undergraduate studies and strengthening my foundations in computer science and software development.</p>
             </div>
-
-            <div class="project-card">
-                <h3>Full Stack Technologies Journal</h3>
-                <p>
-                    A learning journal documenting my journey in Full Stack
-                    Development, including weekly activities, tools,
-                    technologies and practical exercises.
-                </p>
-                <p class="tech">HTML | CSS | JavaScript | GitHub</p>
-                <a href="https://github.com/Sujith-S05/Full-Stack-Technologies"
-                   target="_blank">View Project →</a>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date">Ongoing</div>
+            <div class="timeline-card">
+              <span class="timeline-type">SELF-LEARNING</span>
+              <h3>Full Stack Development</h3>
+              <p class="timeline-place">Personal learning journey</p>
+              <p>Exploring frontend development, backend concepts, databases, Git and practical project development.</p>
             </div>
-
-            <div class="project-card">
-                <h3>Sericulture Management System</h3>
-                <p>
-                    An upcoming project idea focused on digitalizing
-                    sericulture activities and helping users organize
-                    silkworm farming information.
-                </p>
-                <p class="tech">Web Development | Database</p>
-                <span class="status">Planned</span>
-            </div>
-
+          </article>
         </div>
+      </div>
     </section>
 
-    <section id="education" class="section">
-        <h2 class="section-title">Education</h2>
-
-        <div class="education-card">
-            <h3>Madras Institute of Technology</h3>
-            <p>Anna University, Chennai</p>
-            <p>B.E. Computer Science and Engineering</p>
-            <p>Second Year</p>
-            <p class="tech">2025 – Present</p>
+    <section class="section container" id="certifications">
+      <div class="section-heading reveal">
+        <p class="eyebrow">CONTINUOUS LEARNING</p>
+        <h2>Certifications & <span>achievements.</span></h2>
+        <p class="section-intro">This section will grow as I complete courses, certifications and activities.</p>
+      </div>
+      <div class="cert-placeholder reveal">
+        <div class="cert-icon">✧</div>
+        <div>
+          <h3>More milestones ahead</h3>
+          <p>Verified certificates and achievements will be added here when available.</p>
         </div>
+      </div>
     </section>
 
-    <section id="certifications" class="section">
-        <h2 class="section-title">Certifications & Achievements</h2>
-        <div class="education-card">
-            <p>Professional learning and certifications are being updated.</p>
-            <p>More achievements will be added as I progress.</p>
+    <section class="contact-section" id="contact">
+      <div class="container contact-inner reveal">
+        <p class="eyebrow">HAVE AN IDEA?</p>
+        <h2>Let's build something <span>meaningful.</span></h2>
+        <p>I'm happy to connect, learn, collaborate and discuss ideas around technology and development.</p>
+        <div class="contact-actions">
+          <a class="button button-light" href="mailto:YOUR_EMAIL@example.com?subject=Hello%20Sujith">Email me ↗</a>
+          <a class="button button-contact-outline" href="https://linkedin.com/in/sujith14s" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
         </div>
-    </section>
-
-    <section id="contact" class="section">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="contact-text">
-            Interested in collaborating or discussing technology?
-            Feel free to connect with me.
-        </p>
-
-        <div class="contact-links">
-            <a href="https://linkedin.com/in/sujith14s" target="_blank">LinkedIn</a>
-            <a href="https://github.com/Sujith-S05" target="_blank">GitHub</a>
+        <div class="contact-socials">
+          <a href="https://github.com/Sujith-S05" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/sujith14s" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
+      </div>
     </section>
-</main>
+  </main>
 
-<footer>
-    <p>© 2026 Sujith S. All Rights Reserved.</p>
-    <p>Designed & Developed by Sujith S</p>
-</footer>
-
-<script src="script.js"></script>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home">sujith<span>.</span></a>
+      <p>Designed & built by Sujith S · <span id="currentYear"></span></p>
+      <a href="#home" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
