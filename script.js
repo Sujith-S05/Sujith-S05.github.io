@@ -1,232 +1,287 @@
 
 /* =========================================
    SUJITH S. - PORTFOLIO JAVASCRIPT
-   ========================================= */
+========================================= */
 
-// 1. Current year
-document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
+document.addEventListener("DOMContentLoaded", () => {
 
+    // =====================================
+    // 1. MOBILE NAVIGATION
+    // =====================================
 
-// 2. Dark / Light Theme
-const themeToggle = document.getElementById("themeToggle");
-const savedTheme = localStorage.getItem("portfolio-theme");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-if (savedTheme === "dark") {
-    document.body.classList.add("dark");
-}
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
 
-function updateThemeButton() {
-    themeToggle.textContent =
-        document.body.classList.contains("dark") ? "☀" : "☾";
-}
-
-updateThemeButton();
-
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-
-    const currentTheme = document.body.classList.contains("dark")
-        ? "dark"
-        : "light";
-
-    localStorage.setItem("portfolio-theme", currentTheme);
-    updateThemeButton();
-});
-
-
-// 3. Mobile Navigation
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    menuToggle.textContent =
-        navLinks.classList.contains("open") ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.textContent = "☰";
-    });
-});
-
-
-// 4. Typing Animation
-const typingText = document.getElementById("typingText");
-
-const roles = [
-    "Full Stack Developer",
-    "Software Developer",
-    "Web Developer",
-    "Tech Enthusiast"
-];
-
-let roleIndex = 0;
-let characterIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-    const currentRole = roles[roleIndex];
-
-    if (deleting) {
-        characterIndex--;
-    } else {
-        characterIndex++;
-    }
-
-    typingText.textContent =
-        currentRole.substring(0, characterIndex);
-
-    let delay = deleting ? 55 : 100;
-
-    if (!deleting && characterIndex === currentRole.length) {
-        deleting = true;
-        delay = 1500;
-    } else if (deleting && characterIndex === 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        delay = 400;
-    }
-
-    setTimeout(typeEffect, delay);
-}
-
-if (typingText) {
-    typeEffect();
-}
-
-
-// 5. Project Filtering
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
-
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
+            menuToggle.textContent =
+                navLinks.classList.contains("open") ? "✕" : "☰";
         });
 
-        button.classList.add("active");
-
-        const selectedFilter = button.dataset.filter;
-
-        projectCards.forEach(card => {
-            const category = card.dataset.category;
-
-            const shouldShow =
-                selectedFilter === "all" ||
-                category === selectedFilter;
-
-            card.classList.toggle("hide", !shouldShow);
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.textContent = "☰";
+            });
         });
-    });
-});
+    }
 
+    // =====================================
+    // 2. DARK / LIGHT THEME
+    // =====================================
 
-// 6. Scroll Reveal Animation
-const revealElements = document.querySelectorAll(".reveal");
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
 
-if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
+    if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+    }
+
+    function updateThemeIcon() {
+        if (!themeToggle) return;
+
+        themeToggle.textContent =
+            document.body.classList.contains("light-theme") ? "☀" : "☾";
+    }
+
+    updateThemeIcon();
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+
+            const theme = document.body.classList.contains("light-theme")
+                ? "light"
+                : "dark";
+
+            localStorage.setItem("portfolio-theme", theme);
+            updateThemeIcon();
+        });
+    }
+
+    // =====================================
+    // 3. TYPING ANIMATION
+    // =====================================
+
+    const typingText = document.getElementById("typingText");
+
+    if (typingText) {
+        const words = [
+            "Full Stack Developer",
+            "Software Developer",
+            "CSE Student",
+            "Tech Enthusiast"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+
+            if (deleting) {
+                charIndex--;
+            } else {
+                charIndex++;
             }
+
+            typingText.textContent =
+                currentWord.substring(0, charIndex);
+
+            let delay = deleting ? 55 : 100;
+
+            if (!deleting && charIndex === currentWord.length) {
+                deleting = true;
+                delay = 1300;
+            } else if (deleting && charIndex === 0) {
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                delay = 350;
+            }
+
+            setTimeout(typeEffect, delay);
+        }
+
+        typeEffect();
+    }
+
+    // =====================================
+    // 4. PROJECT FILTER
+    // =====================================
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const selectedFilter = button.dataset.filter;
+
+            projectCards.forEach(card => {
+                const category = card.dataset.category;
+
+                if (
+                    selectedFilter === "all" ||
+                    category === selectedFilter
+                ) {
+                    card.classList.remove("hide");
+                } else {
+                    card.classList.add("hide");
+                }
+            });
         });
-    }, {
-        threshold: 0.12
     });
 
-    revealElements.forEach(element => {
-        observer.observe(element);
-    });
-} else {
-    revealElements.forEach(element => {
-        element.classList.add("visible");
-    });
-}
+    // =====================================
+    // 5. SCROLL REVEAL ANIMATION
+    // =====================================
 
+    document.body.classList.add("js-enabled");
 
-// 7. Back to Top Button
-const backToTop = document.getElementById("backToTop");
+    const revealElements = document.querySelectorAll(".reveal");
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 400) {
-        backToTop.classList.add("show");
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
     } else {
-        backToTop.classList.remove("show");
-    }
-});
-
-backToTop.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-
-
-// 8. Contact Form
-// Opens the user's email application with the message prepared.
-const contactForm = document.getElementById("contactForm");
-
-contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const subject = document.getElementById("subject").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    if (!name || !email || !subject || !message) {
-        alert("Please fill in all fields.");
-        return;
+        revealElements.forEach(element => {
+            element.classList.add("visible");
+        });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert("Please enter a valid email address.");
-        return;
-    }
+    // =====================================
+    // 6. BACK TO TOP BUTTON
+    // =====================================
 
-    const emailSubject = encodeURIComponent(subject);
+    const backToTop = document.getElementById("backToTop");
 
-    const emailBody = encodeURIComponent(
-        `Hello Sujith,\n\n` +
-        `Name: ${name}\n` +
-        `Email: ${email}\n\n` +
-        `Message:\n${message}`
-    );
-
-    const mailtoLink =
-        `mailto:sujithselvaraj2316@gmail.com?subject=${emailSubject}&body=${emailBody}`;
-
-    window.location.href = mailtoLink;
-});
-
-
-// 9. Active Navigation Link
-const sections = document.querySelectorAll("main section[id]");
-const navigationLinks = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-    let currentSection = "";
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 150;
-
-        if (window.scrollY >= sectionTop) {
-            currentSection = section.id;
+    window.addEventListener("scroll", () => {
+        if (backToTop) {
+            backToTop.classList.toggle("show", window.scrollY > 400);
         }
     });
 
-    navigationLinks.forEach(link => {
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href") === `#${currentSection}`
-        );
+    if (backToTop) {
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // =====================================
+    // 7. CURRENT YEAR
+    // =====================================
+
+    const currentYear = document.getElementById("currentYear");
+
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+    // =====================================
+    // 8. ACTIVE NAVIGATION ON SCROLL
+    // =====================================
+
+    const sections = document.querySelectorAll("main section[id]");
+    const navigationLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+        let currentSection = "";
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 150;
+
+            if (window.scrollY >= sectionTop) {
+                currentSection = section.id;
+            }
+        });
+
+        navigationLinks.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + currentSection
+            );
+        });
     });
+
+    // =====================================
+    // 9. CONTACT FORM -> WHATSAPP
+    // =====================================
+
+    const contactForm = document.getElementById("contactForm");
+
+    /*
+       IMPORTANT:
+       Replace this with your WhatsApp number.
+       Include country code 91.
+       Do not include +, spaces or hyphens.
+
+       Example: 919876543210
+    */
+
+    const WHATSAPP_NUMBER = "91YOURNUMBER";
+
+    if (contactForm) {
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            if (!contactForm.reportValidity()) {
+                return;
+            }
+
+            if (WHATSAPP_NUMBER === "91YOURNUMBER") {
+                alert(
+                    "Please add your WhatsApp number in script.js first."
+                );
+                return;
+            }
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const subject = document.getElementById("subject").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            const whatsappMessage =
+                "Hello Sujith!%0A%0A" +
+                "Name: " + encodeURIComponent(name) + "%0A" +
+                "Email: " + encodeURIComponent(email) + "%0A" +
+                "Subject: " + encodeURIComponent(subject) + "%0A" +
+                "Message: " + encodeURIComponent(message);
+
+            const whatsappURL =
+                "https://wa.me/" +
+                WHATSAPP_NUMBER +
+                "?text=" +
+                whatsappMessage;
+
+            window.open(whatsappURL, "_blank", "noopener,noreferrer");
+        });
+    }
+
 });
