@@ -268,12 +268,24 @@ document.addEventListener("DOMContentLoaded", () => {
             const message = document.getElementById("message").value.trim();
 
             const whatsappMessage =
-                "Hello Sujith!%0A%0A" +
-                "Name: " + encodeURIComponent(name) + "%0A" +
-                "Email: " + encodeURIComponent(email) + "%0A" +
-                "Subject: " + encodeURIComponent(subject) + "%0A" +
-                "Message: " + encodeURIComponent(message);
+`Hello Sujith,
 
+I would like to connect with you regarding a professional discussion.
+
+PROFILE VISITOR
+Name: ${name}
+Email: ${email}
+
+DISCUSSION TOPIC
+${subject}
+
+MESSAGE
+${message}
+
+Looking forward to connecting and exploring opportunities.
+
+Best regards,
+${name}`;
             const whatsappURL =
                 "https://wa.me/" +
                 WHATSAPP_NUMBER +
