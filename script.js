@@ -236,14 +236,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const contactForm = document.getElementById("contactForm");
 
-    /*
-       IMPORTANT:
-       Replace this with your WhatsApp number.
-       Include country code 91.
-       Do not include +, spaces or hyphens.
-
-       Example: 919876543210
-    */
+    // WhatsApp number with country code.
+    // No + sign, spaces or hyphens.
 
     const WHATSAPP_NUMBER = "919363702706";
 
@@ -255,17 +249,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            if (WHATSAPP_NUMBER === "91YOURNUMBER") {
-                alert(
-                    "Please add your WhatsApp number in script.js first."
-                );
-                return;
-            }
-
             const name = document.getElementById("name").value.trim();
             const email = document.getElementById("email").value.trim();
             const subject = document.getElementById("subject").value.trim();
             const message = document.getElementById("message").value.trim();
+
+            if (!name || !email || !subject || !message) {
+                alert("Please fill in all fields.");
+                return;
+            }
 
             const whatsappMessage =
 `Hello Sujith,
@@ -286,11 +278,14 @@ Looking forward to connecting and exploring opportunities.
 
 Best regards,
 ${name}`;
+
+            // Encode message correctly for WhatsApp URL
+
             const whatsappURL =
                 "https://wa.me/" +
                 WHATSAPP_NUMBER +
                 "?text=" +
-                whatsappMessage;
+                encodeURIComponent(whatsappMessage);
 
             window.open(whatsappURL, "_blank", "noopener,noreferrer");
         });
