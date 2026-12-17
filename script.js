@@ -245,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Example: 919876543210
     */
 
-    const WHATSAPP_NUMBER = "91YOURNUMBER";
+    const WHATSAPP_NUMBER = "919363702706";
 
     if (contactForm) {
         contactForm.addEventListener("submit", event => {
