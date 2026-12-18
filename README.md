@@ -1,4 +1,4 @@
-# 👋 Hi, I'm Sujith S.
+# 👋 Hi, I'm Sujith S
 
 ### 💻 Computer Science Engineering Student | Aspiring Full Stack Developer
 
