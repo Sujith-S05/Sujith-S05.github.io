@@ -259,4 +259,75 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 11. LIVE GITHUB PUBLIC ACTIVITY TIMELINE
+  const githubTimeline = document.getElementById("githubTimeline");
+
+  async function loadGitHubActivity() {
+    if (!githubTimeline) return;
+
+    try {
+      const response = await fetch(
+        "https://api.github.com/users/Sujith-S05/events/public?per_page=10",
+        {
+          headers: { "Accept": "application/vnd.github+json" }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("GitHub activity could not be loaded.");
+      }
+
+      const events = await response.json();
+
+      if (!events.length) {
+        githubTimeline.innerHTML =
+          "<p>No recent public GitHub activity was found.</p>";
+        return;
+      }
+
+      const eventNames = {
+        PushEvent: "Pushed commits",
+        CreateEvent: "Created a repository or branch",
+        PullRequestEvent: "Worked on a pull request",
+        IssuesEvent: "Updated an issue",
+        IssueCommentEvent: "Commented on an issue",
+        WatchEvent: "Starred a repository",
+        ForkEvent: "Forked a repository",
+        ReleaseEvent: "Published a release"
+      };
+
+      githubTimeline.innerHTML = events.map(event => {
+        const action = eventNames[event.type] || "GitHub activity";
+        const repoName = event.repo?.name || "GitHub repository";
+        const repoUrl = `https://github.com/${repoName}`;
+        const date = new Date(event.created_at);
+
+        return `
+          <article class="github-event">
+            <strong>${action}</strong>
+            <p>${repoName}</p>
+            <a href="${repoUrl}" target="_blank"
+               rel="noopener noreferrer">View repository ↗</a>
+            <time datetime="${date.toISOString()}">
+              ${date.toLocaleString()}
+            </time>
+          </article>
+        `;
+      }).join("");
+
+    } catch (error) {
+      githubTimeline.innerHTML = `
+        <p>Unable to load the live activity right now.
+        <a href="https://github.com/Sujith-S05?tab=activity"
+           target="_blank" rel="noopener noreferrer">
+           View your GitHub activity directly ↗
+        </a></p>
+      `;
+    }
+  }
+
+  loadGitHubActivity();
+  // Refresh the activity feed every 5 minutes while the page is open.
+  setInterval(loadGitHubActivity, 5 * 60 * 1000);
+
 });
