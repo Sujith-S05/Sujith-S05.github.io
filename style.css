@@ -1183,3 +1183,267 @@ button {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   PREMIUM MOUSE INTERACTIONS
+========================================= */
+
+/* Interactive card spotlight */
+.skill-card,
+.project-card,
+.education-card,
+.education-highlight,
+.achievement-card,
+.mini-card,
+.timeline-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.skill-card::before,
+.project-card::before,
+.education-card::before,
+.education-highlight::before,
+.achievement-card::before,
+.mini-card::before,
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(214, 168, 79, .22),
+    transparent 65%
+  );
+  transition: opacity .3s ease;
+}
+
+.skill-card:hover::before,
+.project-card:hover::before,
+.education-card:hover::before,
+.education-highlight:hover::before,
+.achievement-card:hover::before,
+.mini-card:hover::before,
+.timeline-card:hover::before {
+  opacity: 1;
+}
+
+/* Glowing card borders */
+.skill-card:hover,
+.project-card:hover,
+.education-card:hover,
+.achievement-card:hover,
+.education-highlight:hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 15px 40px rgba(164, 91, 54, .15),
+    0 0 20px rgba(214, 168, 79, .12);
+}
+
+/* Education styles */
+.education-highlight {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  max-width: 850px;
+  margin: 0 auto 28px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.education-badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  font-size: 2rem;
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.education-highlight h3,
+.education-card h3 {
+  margin: 7px 0;
+  font: 700 1.35rem "Space Grotesk", sans-serif;
+}
+
+.education-highlight p,
+.education-card p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.education-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  color: var(--accent);
+  background: var(--surface-2);
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.education-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.education-card {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.education-card:hover {
+  transform: translateY(-10px) scale(1.015);
+}
+
+.education-number {
+  float: right;
+  color: var(--accent);
+  font: 700 1.1rem "Space Grotesk", sans-serif;
+  opacity: .7;
+}
+
+.education-icon {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 22px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  font-size: 1.5rem;
+  transition: transform .4s ease;
+}
+
+.education-card:hover .education-icon {
+  transform: rotate(-12deg) scale(1.15);
+}
+
+.education-result {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+}
+
+.education-result strong {
+  color: var(--accent);
+  font: 700 1.8rem "Space Grotesk", sans-serif;
+}
+
+.education-result span {
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.education-extra {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 850px;
+  margin: 22px auto 0;
+  padding: 20px 25px;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.education-extra > span {
+  font-size: 1.8rem;
+}
+
+.education-extra strong {
+  font-size: .9rem;
+}
+
+.education-extra p {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* Button movement */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -50%;
+  width: 35%;
+  height: 300%;
+  background: rgba(255,255,255,.2);
+  transform: rotate(25deg);
+  transition: left .5s ease;
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+/* Project image-like panels */
+.project-top {
+  transition: background-size .5s ease;
+}
+
+.project-card:hover .project-symbol {
+  transform: scale(1.2) rotate(12deg);
+  transition: transform .4s ease;
+}
+
+/* Smooth animated section headings */
+.section-heading h2 {
+  transition: letter-spacing .4s ease;
+}
+
+.section-heading:hover h2 {
+  letter-spacing: 1px;
+}
+
+/* Responsive education */
+@media (max-width: 650px) {
+  .education-highlight {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .education-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .education-badge {
+    animation: none;
+  }
+}
