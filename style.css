@@ -1447,3 +1447,200 @@ button {
     animation: none;
   }
 }
+
+/* =========================================
+   LIVE GITHUB TIMELINE
+========================================= */
+
+.github-section {
+  background: var(--bg);
+}
+
+.github-profile-card,
+.github-graph-card,
+.github-activity-card {
+  max-width: 900px;
+  margin: 0 auto 22px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.github-profile-card:hover,
+.github-graph-card:hover,
+.github-activity-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.github-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.github-profile-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 2rem;
+}
+
+.github-profile-card h3,
+.github-graph-card h3,
+.github-activity-heading h3 {
+  font: 700 1.2rem "Space Grotesk", sans-serif;
+}
+
+.github-profile-card p,
+.github-subtitle,
+.github-activity-heading p {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.github-profile-card .btn {
+  margin-left: auto;
+}
+
+.github-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 22px;
+  border-radius: 8px;
+}
+
+.github-activity-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.live-indicator {
+  color: #39966a;
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.live-indicator::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #39966a;
+  animation: pulse 1.5s infinite;
+}
+
+.github-timeline {
+  position: relative;
+  padding-left: 27px;
+}
+
+.github-timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--accent-2), transparent);
+}
+
+.github-event {
+  position: relative;
+  margin-bottom: 17px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  transition: transform .25s ease, border-color .25s ease;
+  animation: eventAppear .5s ease both;
+}
+
+.github-event:hover {
+  transform: translateX(6px);
+  border-color: var(--accent);
+}
+
+.github-event::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 23px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(164, 91, 54, .15);
+}
+
+.github-event strong {
+  display: block;
+  font-size: .9rem;
+}
+
+.github-event p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.github-event a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.github-event time {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: .7rem;
+}
+
+.github-more-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--accent);
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+@keyframes eventAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .github-profile-card {
+    flex-wrap: wrap;
+  }
+
+  .github-profile-card .btn {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .github-profile-card,
+  .github-graph-card,
+  .github-activity-card {
+    padding: 20px;
+  }
+}
+
