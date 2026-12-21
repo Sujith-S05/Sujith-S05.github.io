@@ -202,29 +202,46 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 8. CONTACT FORM - OPEN WHATSAPP WITHOUT PREDEFINED MESSAGE
-  const contactForm = document.getElementById("contactForm");
 
-  if (contactForm) {
-    contactForm.addEventListener("submit", event => {
-      event.preventDefault();
+const contactForm = document.getElementById("contactForm");
 
-      const name = document.getElementById("visitorName")?.value.trim();
-      const email = document.getElementById("visitorEmail")?.value.trim();
-      const message = document.getElementById("visitorMessage")?.value.trim();
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-      if (!name || !email || !message) {
-        alert("Please complete all the fields.");
-        return;
-      }
+    const name = document.getElementById("visitorName").value.trim();
+    const email = document.getElementById("visitorEmail").value.trim();
+    const message = document.getElementById("visitorMessage").value.trim();
 
-      const whatsappNumber = "919363702706";
+    if (!name || !email || !message) {
+      alert("Please fill in all the fields.");
+      return;
+    }
 
-      // Opens WhatsApp without automatically typing a message.
-      const whatsappURL = `https://wa.me/${whatsappNumber}`;
+    const whatsappNumber = "919363702706";
 
-      window.open(whatsappURL, "_blank", "noopener,noreferrer");
-    });
-  }
+    const whatsappMessage =
+`Hi Sujith! 👋
+
+I came across your portfolio and really liked your work!
+
+I'd love to connect with you.
+
+A little about me:
+Name: ${name}
+Email: ${email}
+
+My message:
+${message}
+
+Looking forward to connecting! 😊`;
+
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+}
 
   // 9. MOUSE FOLLOWING SPOTLIGHT
   const interactiveCards = document.querySelectorAll(
