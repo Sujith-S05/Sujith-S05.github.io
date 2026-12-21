@@ -1154,3 +1154,90 @@ button {
         transform: none;
     }
 }
+
+/* NEW PREMIUM FUTURISTIC IDENTITY */
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 20%, #14213b 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 75%, #211747 0%, transparent 35%),
+        #080D18;
+}
+
+.availability {
+    border-color: rgba(0, 229, 255, .4);
+    box-shadow: 0 0 25px rgba(0, 229, 255, .08);
+}
+
+.status-dot,
+.online-dot {
+    background: #00E5FF;
+    box-shadow: 0 0 15px #00E5FF;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        110deg,
+        #00E5FF,
+        #5271FF,
+        #A66BFF,
+        #00E5FF
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.profile-card {
+    border: 1px solid rgba(0, 229, 255, .4);
+    box-shadow:
+        0 0 35px rgba(0, 229, 255, .12),
+        0 30px 90px rgba(0, 0, 0, .4);
+}
+
+.skill-card,
+.project-card,
+.glass-card,
+.timeline-card,
+.highlight-box {
+    background: linear-gradient(
+        145deg,
+        rgba(22, 35, 58, .95),
+        rgba(12, 19, 34, .95)
+    );
+    border-color: rgba(0, 229, 255, .18);
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #00E5FF, #5271FF);
+    color: #080D18;
+}
+
+.project-visual {
+    background: linear-gradient(135deg, #122c48, #29204c);
+}
+
+.project-card:hover {
+    box-shadow: 0 15px 45px rgba(0, 229, 255, .2);
+}
+
+.skill-tags span {
+    color: #00E5FF;
+    background: rgba(0, 229, 255, .08);
+    border-color: rgba(0, 229, 255, .25);
+}
+
+.cursor {
+    color: #00E5FF;
+}
+
+.floating-code,
+.floating-symbol {
+    color: #00E5FF;
+    border-color: #00E5FF;
+}
+
+.footer {
+    background: #080D18;
+}
