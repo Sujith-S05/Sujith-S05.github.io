@@ -1,318 +1,214 @@
 
-/* ==========================================
-   SUJITH S. — PORTFOLIO INTERACTIONS
-========================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement;
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  document.body.classList.add("js-ready");
 
-  // 1. THEME SWITCH
-  const themeToggle = document.getElementById("themeToggle");
-  const savedTheme = localStorage.getItem("portfolio-theme");
-
-  root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
-
-  function updateThemeButton() {
-    const dark = root.dataset.theme === "dark";
-    themeToggle.textContent = dark ? "☀" : "☾";
-    themeToggle.setAttribute(
-      "aria-label",
-      dark ? "Switch to light theme" : "Switch to dark theme"
-    );
-  }
-
-  updateThemeButton();
-
-  themeToggle.addEventListener("click", () => {
-    root.dataset.theme =
-      root.dataset.theme === "dark" ? "light" : "dark";
-
-    localStorage.setItem("portfolio-theme", root.dataset.theme);
-    updateThemeButton();
-  });
-
-  // 2. MOBILE NAVIGATION
+  // 1. MOBILE NAVIGATION
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
   menuToggle.addEventListener("click", () => {
     navLinks.classList.toggle("open");
-    menuToggle.textContent =
-      navLinks.classList.contains("open") ? "✕" : "☰";
   });
 
-  document.querySelectorAll(".nav-links a").forEach(link => {
+  navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       navLinks.classList.remove("open");
-      menuToggle.textContent = "☰";
     });
   });
 
-  // 3. TYPING EFFECT
+  // 2. DARK / LIGHT THEME
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+
+  const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  updateThemeIcon(savedTheme);
+
+  function updateThemeIcon(theme) {
+    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const currentTheme =
+      document.documentElement.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("portfolio-theme", newTheme);
+    updateThemeIcon(newTheme);
+  });
+
+  // 3. TYPING ANIMATION
   const typingText = document.getElementById("typingText");
 
   const roles = [
-    "Software Developer",
-    "Full Stack Developer",
-    "Web Developer",
-    "Problem Solver"
+    "Computer Science Student",
+    "Aspiring Software Developer",
+    "Full Stack Learner",
+    "Technology Enthusiast"
   ];
 
   let roleIndex = 0;
-  let charIndex = 0;
+  let characterIndex = 0;
   let deleting = false;
 
   function typeEffect() {
-    if (!typingText) return;
+    const currentRole = roles[roleIndex];
 
-    const role = roles[roleIndex];
+    if (!deleting) {
+      typingText.textContent =
+        currentRole.substring(0, characterIndex + 1);
+      characterIndex++;
 
-    charIndex += deleting ? -1 : 1;
-    typingText.textContent = role.substring(0, charIndex);
+      if (characterIndex === currentRole.length) {
+        deleting = true;
+        setTimeout(typeEffect, 1300);
+        return;
+      }
+    } else {
+      typingText.textContent =
+        currentRole.substring(0, characterIndex - 1);
+      characterIndex--;
 
-    let delay = deleting ? 45 : 85;
-
-    if (!deleting && charIndex === role.length) {
-      deleting = true;
-      delay = 1500;
-    } else if (deleting && charIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      delay = 350;
+      if (characterIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
     }
 
-    setTimeout(typeEffect, delay);
+    setTimeout(typeEffect, deleting ? 45 : 85);
   }
 
-  if (!reducedMotion) {
-    typeEffect();
-  } else {
-    typingText.textContent = roles[0];
-  }
+  typeEffect();
 
-  // 4. SCROLL REVEAL
-  const revealItems = document.querySelectorAll("[data-reveal]");
+  // 4. SCROLL REVEAL ANIMATION
+  const revealElements = document.querySelectorAll(".reveal");
 
-  if ("IntersectionObserver" in window && !reducedMotion) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("revealed");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
     });
-
-    revealItems.forEach(item => revealObserver.observe(item));
   } else {
-    revealItems.forEach(item => item.classList.add("revealed"));
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
   }
 
   // 5. ANIMATED ACHIEVEMENT COUNTER
-  const counters = document.querySelectorAll("[data-count]");
+  const counters = document.querySelectorAll(".counter");
 
-  const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+  function animateCounter(counter) {
+    const target = Number(counter.dataset.target);
+    const decimals = Number(counter.dataset.decimals || 0);
+    const duration = 1800;
+    const startTime = performance.now();
 
-      const element = entry.target;
-      const target = Number(element.dataset.count);
-      const decimals = Number(element.dataset.decimals || 0);
-      const duration = reducedMotion ? 0 : 1600;
-      const startTime = performance.now();
-
-      function updateCounter(now) {
-        const progress = duration === 0
-          ? 1
-          : Math.min((now - startTime) / duration, 1);
-
-        const eased = 1 - Math.pow(1 - progress, 4);
-        const value = target * eased;
-
-        element.textContent = value.toFixed(decimals);
-
-        if (progress < 1) {
-          requestAnimationFrame(updateCounter);
-        }
-      }
-
-      requestAnimationFrame(updateCounter);
-      counterObserver.unobserve(element);
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(counter => counterObserver.observe(counter));
-
-  // 6. SCROLL PROGRESS + HEADER
-  const progressBar = document.getElementById("scrollProgress");
-  const header = document.getElementById("header");
-  const backToTop = document.getElementById("backToTop");
-
-  function onScroll() {
-    const scrollable =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    const progress = scrollable > 0
-      ? (window.scrollY / scrollable) * 100
-      : 0;
-
-    progressBar.style.width = `${progress}%`;
-    header.classList.toggle("scrolled", window.scrollY > 30);
-    backToTop.classList.toggle("show", window.scrollY > 500);
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  backToTop.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: reducedMotion ? "auto" : "smooth"
-    });
-  });
-
-  // 7. ACTIVE NAVIGATION
-  const sections = document.querySelectorAll("main section[id]");
-  const navItems = document.querySelectorAll(".nav-links a");
-
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-
-      navItems.forEach(link => {
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === `#${entry.target.id}`
-        );
-      });
-    });
-  }, {
-    rootMargin: "-35% 0px -55% 0px"
-  });
-
-  sections.forEach(section => sectionObserver.observe(section));
-
-  // 8. PROJECT CARD TILT — DESKTOP
-  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".project-card").forEach(card => {
-      card.addEventListener("mousemove", event => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-
-        const rotateY = (x - 0.5) * 7;
-        const rotateX = (0.5 - y) * 7;
-
-        card.style.transform =
-          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-      });
-
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }
-
-  // 9. CURSOR GLOW
-  const glow = document.getElementById("cursorGlow");
-
-  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-    window.addEventListener("pointermove", event => {
-      glow.style.left = `${event.clientX}px`;
-      glow.style.top = `${event.clientY}px`;
-    }, { passive: true });
-  } else {
-    glow.style.display = "none";
-  }
-
-  // 10. PARTICLE BACKGROUND
-  const canvas = document.getElementById("particleCanvas");
-  const ctx = canvas.getContext("2d");
-
-  let particles = [];
-  let width = 0;
-  let height = 0;
-  let animationFrame;
-
-  function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const count = Math.min(
-      45,
-      Math.floor(width / 28)
-    );
-
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 1.8 + 0.5,
-      speed: Math.random() * 0.25 + 0.08,
-      drift: (Math.random() - 0.5) * 0.25
-    }));
-  }
-
-  function drawParticles() {
-    ctx.clearRect(0, 0, width, height);
-
-    const dark = root.dataset.theme === "dark";
-    const color = dark
-      ? "rgba(228,182,95,.38)"
-      : "rgba(180,122,25,.28)";
-
-    particles.forEach(particle => {
-      particle.y -= particle.speed;
-      particle.x += particle.drift;
-
-      if (particle.y < -5) {
-        particle.y = height + 5;
-        particle.x = Math.random() * width;
-      }
-
-      if (particle.x < -5) particle.x = width + 5;
-      if (particle.x > width + 5) particle.x = -5;
-
-      ctx.beginPath();
-      ctx.arc(
-        particle.x,
-        particle.y,
-        particle.radius,
-        0,
-        Math.PI * 2
+    function updateCounter(currentTime) {
+      const progress = Math.min(
+        (currentTime - startTime) / duration,
+        1
       );
 
-      ctx.fillStyle = color;
-      ctx.fill();
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const currentValue = target * easedProgress;
+
+      counter.textContent = currentValue.toFixed(decimals);
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCounter);
+      } else {
+        counter.textContent = target.toFixed(decimals);
+      }
+    }
+
+    requestAnimationFrame(updateCounter);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    counters.forEach(counter => {
+      counterObserver.observe(counter);
     });
-
-    animationFrame = requestAnimationFrame(drawParticles);
+  } else {
+    counters.forEach(counter => {
+      counter.textContent = Number(counter.dataset.target).toFixed(
+        Number(counter.dataset.decimals || 0)
+      );
+    });
   }
 
-  resizeCanvas();
+  // 6. SCROLL PROGRESS BAR
+  const scrollProgress = document.getElementById("scrollProgress");
 
-  if (!reducedMotion) {
-    drawParticles();
+  function updateScrollProgress() {
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollableHeight > 0
+      ? (window.scrollY / scrollableHeight) * 100
+      : 0;
+
+    scrollProgress.style.width = `${progress}%`;
   }
 
-  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("scroll", updateScrollProgress);
+  updateScrollProgress();
 
-  // 11. CONTACT LINKS
-  // Email links use the user's email address directly.
-
-  // 12. CURRENT YEAR
+  // 7. FOOTER YEAR
   document.getElementById("year").textContent =
     new Date().getFullYear();
+
+  // 8. CONTACT FORM - OPENS EMAIL APPLICATION
+  const contactForm = document.getElementById("contactForm");
+
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("visitorName").value.trim();
+    const email = document.getElementById("visitorEmail").value.trim();
+    const message = document.getElementById("visitorMessage").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please complete all the fields.");
+      return;
+    }
+
+    const subject = encodeURIComponent(
+      `Portfolio enquiry from ${name}`
+    );
+
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    window.location.href =
+      `mailto:sujithselvaraj2316@gmail.com?subject=${subject}&body=${body}`;
+  });
 
 });
