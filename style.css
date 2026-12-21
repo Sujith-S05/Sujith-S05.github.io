@@ -1279,6 +1279,75 @@ body {
     color: #00E5FF;
     border-color: #00E5FF;
 }
+/* SILK GARDEN PROJECT DESIGN */
+
+.silk-visual {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 20%,
+            rgba(232,169,40,.35), transparent 35%),
+        linear-gradient(135deg, #351B3F, #6B3D65);
+    color: #fff;
+    padding: 35px;
+    min-height: 190px;
+}
+
+.silk-icon {
+    display: inline-block;
+    font-size: 38px;
+    animation: silkFloat 3s ease-in-out infinite;
+}
+
+.silk-visual h3 {
+    margin-top: 20px;
+    color: #F4D58D;
+}
+
+.silk-visual::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -60px;
+    bottom: -80px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 20px rgba(255,255,255,.04),
+        0 0 0 40px rgba(255,255,255,.03);
+    animation: silkPulse 5s ease-in-out infinite;
+}
+
+.silk-project {
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.silk-project:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 45px rgba(91,33,75,.2);
+}
+
+@keyframes silkFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+@keyframes silkPulse {
+    0%, 100% { transform: scale(.9); opacity: .5; }
+    50% { transform: scale(1.12); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .silk-icon,
+    .silk-visual::after {
+        animation: none;
+    }
+
+    .silk-project {
+        transition: none;
+    }
+}
 
 .footer {
     background: #080D18;
