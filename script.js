@@ -6,15 +6,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
-  menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
     });
-  });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+  }
 
   // 2. DARK / LIGHT THEME
   const themeToggle = document.getElementById("themeToggle");
@@ -22,64 +24,74 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const savedTheme = localStorage.getItem("portfolio-theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
-  updateThemeIcon(savedTheme);
 
   function updateThemeIcon(theme) {
-    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+    if (themeIcon) {
+      themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+    }
   }
 
-  themeToggle.addEventListener("click", () => {
-    const currentTheme =
-      document.documentElement.getAttribute("data-theme");
-    const newTheme = currentTheme === "dark" ? "light" : "dark";
+  updateThemeIcon(savedTheme);
 
-    document.documentElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("portfolio-theme", newTheme);
-    updateThemeIcon(newTheme);
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+      document.documentElement.setAttribute("data-theme", newTheme);
+      localStorage.setItem("portfolio-theme", newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
 
   // 3. TYPING ANIMATION
   const typingText = document.getElementById("typingText");
 
-  const roles = [
-    "Computer Science Student",
-    "Aspiring Software Developer",
-    "Full Stack Learner",
-    "Technology Enthusiast"
-  ];
+  if (typingText) {
+    const roles = [
+      "Computer Science Student",
+      "Aspiring Software Developer",
+      "Full Stack Learner",
+      "Technology Enthusiast"
+    ];
 
-  let roleIndex = 0;
-  let characterIndex = 0;
-  let deleting = false;
+    let roleIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
 
-  function typeEffect() {
-    const currentRole = roles[roleIndex];
+    function typeEffect() {
+      const currentRole = roles[roleIndex];
 
-    if (!deleting) {
-      typingText.textContent =
-        currentRole.substring(0, characterIndex + 1);
-      characterIndex++;
+      if (!deleting) {
+        typingText.textContent =
+          currentRole.substring(0, characterIndex + 1);
 
-      if (characterIndex === currentRole.length) {
-        deleting = true;
-        setTimeout(typeEffect, 1300);
-        return;
+        characterIndex++;
+
+        if (characterIndex === currentRole.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1300);
+          return;
+        }
+      } else {
+        typingText.textContent =
+          currentRole.substring(0, characterIndex - 1);
+
+        characterIndex--;
+
+        if (characterIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
       }
-    } else {
-      typingText.textContent =
-        currentRole.substring(0, characterIndex - 1);
-      characterIndex--;
 
-      if (characterIndex === 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-      }
+      setTimeout(typeEffect, deleting ? 45 : 85);
     }
 
-    setTimeout(typeEffect, deleting ? 45 : 85);
+    typeEffect();
   }
-
-  typeEffect();
 
   // 4. SCROLL REVEAL ANIMATION
   const revealElements = document.querySelectorAll(".reveal");
@@ -167,6 +179,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const scrollProgress = document.getElementById("scrollProgress");
 
   function updateScrollProgress() {
+    if (!scrollProgress) return;
+
     const scrollableHeight =
       document.documentElement.scrollHeight - window.innerHeight;
 
@@ -181,42 +195,36 @@ document.addEventListener("DOMContentLoaded", () => {
   updateScrollProgress();
 
   // 7. FOOTER YEAR
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+  const yearElement = document.getElementById("year");
 
-  // 8. CONTACT FORM - OPENS EMAIL APPLICATION
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 
-  // 8. CONTACT FORM - REDIRECT TO WHATSAPP
+  // 8. CONTACT FORM - OPEN WHATSAPP WITHOUT PREDEFINED MESSAGE
   const contactForm = document.getElementById("contactForm");
 
-  contactForm.addEventListener("submit", event => {
-    event.preventDefault();
+  if (contactForm) {
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
 
-    const name = document.getElementById("visitorName").value.trim();
-    const email = document.getElementById("visitorEmail").value.trim();
-    const message = document.getElementById("visitorMessage").value.trim();
+      const name = document.getElementById("visitorName")?.value.trim();
+      const email = document.getElementById("visitorEmail")?.value.trim();
+      const message = document.getElementById("visitorMessage")?.value.trim();
 
-    if (!name || !email || !message) {
-      alert("Please complete all the fields.");
-      return;
-    }
+      if (!name || !email || !message) {
+        alert("Please complete all the fields.");
+        return;
+      }
 
-    // Replace this with your WhatsApp number.
-    // Include country code, without + or spaces.
-    const whatsappNumber = "919363702706";
+      const whatsappNumber = "919363702706";
 
-    const whatsappMessage =
-      `Hello Sujith!\n\n` +
-      `Name: ${name}\n` +
-      `Email: ${email}\n\n` +
-      `Message:\n${message}`;
+      // Opens WhatsApp without automatically typing a message.
+      const whatsappURL = `https://wa.me/${whatsappNumber}`;
 
-    const whatsappURL =
-      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
-  });
-
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  }
 
   // 9. MOUSE FOLLOWING SPOTLIGHT
   const interactiveCards = document.querySelectorAll(
@@ -266,75 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 11. LIVE GITHUB PUBLIC ACTIVITY TIMELINE
-  const githubTimeline = document.getElementById("githubTimeline");
-
-  async function loadGitHubActivity() {
-    if (!githubTimeline) return;
-
-    try {
-      const response = await fetch(
-        "https://api.github.com/users/Sujith-S05/events/public?per_page=10",
-        {
-          headers: { "Accept": "application/vnd.github+json" }
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("GitHub activity could not be loaded.");
-      }
-
-      const events = await response.json();
-
-      if (!events.length) {
-        githubTimeline.innerHTML =
-          "<p>No recent public GitHub activity was found.</p>";
-        return;
-      }
-
-      const eventNames = {
-        PushEvent: "Pushed commits",
-        CreateEvent: "Created a repository or branch",
-        PullRequestEvent: "Worked on a pull request",
-        IssuesEvent: "Updated an issue",
-        IssueCommentEvent: "Commented on an issue",
-        WatchEvent: "Starred a repository",
-        ForkEvent: "Forked a repository",
-        ReleaseEvent: "Published a release"
-      };
-
-      githubTimeline.innerHTML = events.map(event => {
-        const action = eventNames[event.type] || "GitHub activity";
-        const repoName = event.repo?.name || "GitHub repository";
-        const repoUrl = `https://github.com/${repoName}`;
-        const date = new Date(event.created_at);
-
-        return `
-          <article class="github-event">
-            <strong>${action}</strong>
-            <p>${repoName}</p>
-            <a href="${repoUrl}" target="_blank"
-               rel="noopener noreferrer">View repository ↗</a>
-            <time datetime="${date.toISOString()}">
-              ${date.toLocaleString()}
-            </time>
-          </article>
-        `;
-      }).join("");
-
-    } catch (error) {
-      githubTimeline.innerHTML = `
-        <p>Unable to load the live activity right now.
-        <a href="https://github.com/Sujith-S05?tab=activity"
-           target="_blank" rel="noopener noreferrer">
-           View your GitHub activity directly ↗
-        </a></p>
-      `;
-    }
-  }
-
-  loadGitHubActivity();
-  // Refresh the activity feed every 5 minutes while the page is open.
-  setInterval(loadGitHubActivity, 5 * 60 * 1000);
+  // Recent Activity API removed.
+  // Keep the GitHub contribution graph in index.html.
 
 });
