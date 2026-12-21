@@ -1309,3 +1309,193 @@ button {
     transform: none;
   }
 }
+
+/* =====================================
+   VISIBLE MOTION UPGRADE
+   Add at the VERY END of style.css
+===================================== */
+
+/* Correct the light theme background */
+html[data-theme="light"] {
+    --bg: #F7F3EA;
+    --bg-alt: #EEE7DC;
+    --surface: #FFFCF6;
+    --text: #39243D;
+    --accent: #B47A19;
+    --accent-strong: #D99A28;
+}
+
+/* Ensure hero graphic is never hidden */
+.hero-visual {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    min-height: 500px;
+    isolation: isolate;
+}
+
+/* Animated glowing backdrop */
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(217,154,40,.25),
+        rgba(107,74,104,.12) 50%,
+        transparent 72%
+    );
+    filter: blur(12px);
+    animation: breathe 4s ease-in-out infinite;
+    z-index: -1;
+}
+
+/* Make the profile move more noticeably */
+.profile-monogram {
+    animation: profileDance 5s ease-in-out infinite;
+    border: 2px solid rgba(228,182,95,.55);
+}
+
+/* Make the rotating rings visible */
+.visual-ring {
+    border-color: rgba(180,122,25,.4);
+}
+
+.ring-one {
+    border-width: 2px;
+    animation: rotateRing 12s linear infinite;
+}
+
+.ring-two {
+    border-width: 2px;
+    border-style: dashed;
+    animation: rotateRing 20s linear infinite reverse;
+}
+
+/* Floating chips */
+.floating-chip {
+    animation: chipDance 3s ease-in-out infinite;
+}
+
+.chip-bottom {
+    animation-delay: 1.5s;
+}
+
+/* More noticeable background orbs */
+.hero-orb {
+    opacity: .24;
+    filter: blur(75px);
+}
+
+.orb-one {
+    animation: orbTravel 9s ease-in-out infinite alternate;
+}
+
+.orb-two {
+    animation: orbTravel 11s ease-in-out infinite alternate-reverse;
+}
+
+/* Animated decorative lines */
+.hero-copy::before {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 3px;
+    margin-bottom: 22px;
+    background: linear-gradient(
+        90deg,
+        var(--accent-strong),
+        transparent
+    );
+    animation: lineGrow 2s ease-in-out infinite alternate;
+}
+
+/* Stronger project card movement */
+.project-card {
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-14px) scale(1.02);
+    box-shadow: 0 25px 55px rgba(57,36,61,.2);
+}
+
+/* Animated section titles */
+.section-heading h2 {
+    background-size: 200% auto;
+    animation: titleShimmer 7s linear infinite;
+}
+
+/* Navigation alignment fix */
+.nav {
+    flex-wrap: nowrap;
+}
+
+.nav-links {
+    margin-left: auto;
+}
+
+.theme-toggle {
+    flex-shrink: 0;
+}
+
+/* Stronger animation keyframes */
+@keyframes breathe {
+    0%,100% { transform: scale(.8); opacity: .5; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes profileDance {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-22px) rotate(2deg); }
+}
+
+@keyframes chipDance {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-18px) rotate(2deg); }
+}
+
+@keyframes orbTravel {
+    0% { transform: translate(-30px,0) scale(.9); }
+    100% { transform: translate(50px,45px) scale(1.25); }
+}
+
+@keyframes lineGrow {
+    from { width: 35px; }
+    to { width: 110px; }
+}
+
+@keyframes titleShimmer {
+    0%,100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+}
+
+/* Smaller screens */
+@media(max-width:760px) {
+    .hero-visual {
+        min-height: 390px;
+    }
+
+    .hero-visual::before {
+        width: 240px;
+        height: 240px;
+    }
+
+    .nav-links {
+        margin-left: 0;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media(prefers-reduced-motion:reduce) {
+    .hero-visual *,
+    .hero-visual::before,
+    .hero-orb,
+    .hero-copy::before,
+    .section-heading h2 {
+        animation: none !important;
+    }
+}
+
