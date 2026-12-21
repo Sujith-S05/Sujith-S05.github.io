@@ -1,445 +1,318 @@
 
-/* =========================================
-   SUJITH S. - PORTFOLIO ANIMATION ENGINE
-========================================= */
+/* ==========================================
+   SUJITH S. — PORTFOLIO INTERACTIONS
+========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-    // 1. LOADER
-    const loader = document.getElementById("loader");
+  // 1. THEME SWITCH
+  const themeToggle = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("portfolio-theme");
 
-    window.addEventListener("load", () => {
-        setTimeout(() => {
-            loader?.classList.add("hide");
-        }, 700);
+  root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+
+  function updateThemeButton() {
+    const dark = root.dataset.theme === "dark";
+    themeToggle.textContent = dark ? "☀" : "☾";
+    themeToggle.setAttribute(
+      "aria-label",
+      dark ? "Switch to light theme" : "Switch to dark theme"
+    );
+  }
+
+  updateThemeButton();
+
+  themeToggle.addEventListener("click", () => {
+    root.dataset.theme =
+      root.dataset.theme === "dark" ? "light" : "dark";
+
+    localStorage.setItem("portfolio-theme", root.dataset.theme);
+    updateThemeButton();
+  });
+
+  // 2. MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+    menuToggle.textContent =
+      navLinks.classList.contains("open") ? "✕" : "☰";
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.textContent = "☰";
     });
+  });
 
-    // Fallback for slow loading
-    setTimeout(() => {
-        loader?.classList.add("hide");
-    }, 2500);
+  // 3. TYPING EFFECT
+  const typingText = document.getElementById("typingText");
 
+  const roles = [
+    "Software Developer",
+    "Full Stack Developer",
+    "Web Developer",
+    "Problem Solver"
+  ];
 
-    // 2. MOBILE NAVIGATION
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+  let roleIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
 
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
+  function typeEffect() {
+    if (!typingText) return;
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("open");
-            menuToggle.textContent = "☰";
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    });
+    const role = roles[roleIndex];
 
+    charIndex += deleting ? -1 : 1;
+    typingText.textContent = role.substring(0, charIndex);
 
-    // 3. DARK / LIGHT THEME
-    const themeToggle = document.getElementById("themeToggle");
+    let delay = deleting ? 45 : 85;
 
-    const savedTheme = localStorage.getItem("portfolio-theme");
-
-    if (savedTheme === "light") {
-        document.body.classList.add("light");
+    if (!deleting && charIndex === role.length) {
+      deleting = true;
+      delay = 1500;
+    } else if (deleting && charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      delay = 350;
     }
 
-    function updateThemeIcon() {
-        themeToggle.textContent =
-            document.body.classList.contains("light") ? "☾" : "☀";
-    }
+    setTimeout(typeEffect, delay);
+  }
 
-    updateThemeIcon();
+  if (!reducedMotion) {
+    typeEffect();
+  } else {
+    typingText.textContent = roles[0];
+  }
 
-    themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("light");
+  // 4. SCROLL REVEAL
+  const revealItems = document.querySelectorAll("[data-reveal]");
 
-        localStorage.setItem(
-            "portfolio-theme",
-            document.body.classList.contains("light") ? "light" : "dark"
-        );
-
-        updateThemeIcon();
-    });
-
-
-    // 4. TYPING ANIMATION
-    const typingText = document.getElementById("typingText");
-
-    const roles = [
-        "Software Developer",
-        "CSE Student",
-        "Full Stack Learner",
-        "Problem Solver",
-        "Tech Enthusiast"
-    ];
-
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    function typeEffect() {
-        const current = roles[roleIndex];
-
-        if (!deleting) {
-            typingText.textContent =
-                current.substring(0, charIndex + 1);
-            charIndex++;
-
-            if (charIndex === current.length) {
-                deleting = true;
-                setTimeout(typeEffect, 1400);
-                return;
-            }
-        } else {
-            typingText.textContent =
-                current.substring(0, charIndex - 1);
-            charIndex--;
-
-            if (charIndex === 0) {
-                deleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-            }
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
         }
-
-        setTimeout(typeEffect, deleting ? 45 : 90);
-    }
-
-    if (reducedMotion) {
-        typingText.textContent = roles[0];
-    } else {
-        typeEffect();
-    }
-
-
-    // 5. SCROLL REVEAL
-    const revealElements = document.querySelectorAll(".reveal");
-
-    if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("show");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            {
-                threshold: 0.12
-            }
-        );
-
-        revealElements.forEach(element => {
-            revealObserver.observe(element);
-        });
-    } else {
-        revealElements.forEach(element => {
-            element.classList.add("show");
-        });
-    }
-
-
-    // 6. MOUSE GLOW
-    const cursorGlow = document.getElementById("cursorGlow");
-
-    if (window.matchMedia("(pointer: fine)").matches) {
-        window.addEventListener("mousemove", event => {
-            cursorGlow.style.left = event.clientX + "px";
-            cursorGlow.style.top = event.clientY + "px";
-        });
-    }
-
-
-    // 7. 3D PROJECT CARD TILT
-    const projectCards = document.querySelectorAll(".project-card");
-
-    if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-        projectCards.forEach(card => {
-
-            card.addEventListener("mousemove", event => {
-                const rect = card.getBoundingClientRect();
-
-                const x = event.clientX - rect.left;
-                const y = event.clientY - rect.top;
-
-                const rotateX = ((y / rect.height) - 0.5) * -10;
-                const rotateY = ((x / rect.width) - 0.5) * 10;
-
-                card.style.transform =
-                    `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-            });
-
-            card.addEventListener("mouseleave", () => {
-                card.style.transform =
-                    "perspective(900px) rotateX(0) rotateY(0) translateY(0)";
-            });
-
-        });
-    }
-
-
-    // 8. SCROLL PROGRESS AND BACK TO TOP
-    const progressBar = document.getElementById("progressBar");
-    const backToTop = document.getElementById("backToTop");
-
-    let scrollTicking = false;
-
-    function updateScroll() {
-        const scrollTop = window.scrollY;
-        const totalHeight =
-            document.documentElement.scrollHeight - window.innerHeight;
-
-        const progress = totalHeight > 0
-            ? (scrollTop / totalHeight) * 100
-            : 0;
-
-        progressBar.style.width = progress + "%";
-
-        backToTop.classList.toggle("show", scrollTop > 400);
-
-        scrollTicking = false;
-    }
-
-    window.addEventListener("scroll", () => {
-        if (!scrollTicking) {
-            requestAnimationFrame(updateScroll);
-            scrollTicking = true;
-        }
-    }, { passive: true });
-
-    updateScroll();
-
-    backToTop.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "instant" : "smooth"
-        });
-    });
-
-
-    // 9. ACTIVE NAVIGATION LINK
-    const sections = document.querySelectorAll("main section[id]");
-    const navigationLinks = document.querySelectorAll(".nav-links a");
-
-    const activeObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                navigationLinks.forEach(link => {
-                    link.classList.toggle(
-                        "active",
-                        link.getAttribute("href") === "#" + entry.target.id
-                    );
-                });
-            }
-        });
+      });
     }, {
-        rootMargin: "-35% 0px -55% 0px"
+      threshold: 0.12
     });
 
-    sections.forEach(section => activeObserver.observe(section));
+    revealItems.forEach(item => revealObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add("revealed"));
+  }
 
+  // 5. ANIMATED ACHIEVEMENT COUNTER
+  const counters = document.querySelectorAll("[data-count]");
 
-    // 10. ANIMATED PARTICLE BACKGROUND
-    const canvas = document.getElementById("particles");
-    const ctx = canvas.getContext("2d");
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
 
-    let particles = [];
-    let animationId;
-    let width = 0;
-    let height = 0;
+      const element = entry.target;
+      const target = Number(element.dataset.count);
+      const decimals = Number(element.dataset.decimals || 0);
+      const duration = reducedMotion ? 0 : 1600;
+      const startTime = performance.now();
 
-    const mouse = {
-        x: -1000,
-        y: -1000
-    };
+      function updateCounter(now) {
+        const progress = duration === 0
+          ? 1
+          : Math.min((now - startTime) / duration, 1);
 
-    function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const value = target * eased;
 
-        width = window.innerWidth;
-        height = window.innerHeight;
+        element.textContent = value.toFixed(decimals);
 
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        createParticles();
-    }
-
-    function createParticles() {
-        particles = [];
-
-        const count = Math.min(
-            65,
-            Math.floor((width * height) / 16000)
-        );
-
-        for (let i = 0; i < count; i++) {
-            particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.45,
-                vy: (Math.random() - 0.5) * 0.45,
-                radius: Math.random() * 1.8 + 0.5
-            });
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
         }
-    }
+      }
 
-    function drawParticles() {
-        ctx.clearRect(0, 0, width, height);
+      requestAnimationFrame(updateCounter);
+      counterObserver.unobserve(element);
+    });
+  }, { threshold: 0.5 });
 
-        const light = document.body.classList.contains("light");
+  counters.forEach(counter => counterObserver.observe(counter));
 
-        particles.forEach((particle, index) => {
+  // 6. SCROLL PROGRESS + HEADER
+  const progressBar = document.getElementById("scrollProgress");
+  const header = document.getElementById("header");
+  const backToTop = document.getElementById("backToTop");
 
-            particle.x += particle.vx;
-            particle.y += particle.vy;
+  function onScroll() {
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
 
-            if (particle.x < 0 || particle.x > width) {
-                particle.vx *= -1;
-            }
+    const progress = scrollable > 0
+      ? (window.scrollY / scrollable) * 100
+      : 0;
 
-            if (particle.y < 0 || particle.y > height) {
-                particle.vy *= -1;
-            }
+    progressBar.style.width = `${progress}%`;
+    header.classList.toggle("scrolled", window.scrollY > 30);
+    backToTop.classList.toggle("show", window.scrollY > 500);
+  }
 
-            const dx = mouse.x - particle.x;
-            const dy = mouse.y - particle.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-            if (distance < 100) {
-                particle.x -= dx * 0.002;
-                particle.y -= dy * 0.002;
-            }
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotion ? "auto" : "smooth"
+    });
+  });
 
-            ctx.beginPath();
-            ctx.arc(
-                particle.x,
-                particle.y,
-                particle.radius,
-                0,
-                Math.PI * 2
-            );
+  // 7. ACTIVE NAVIGATION
+  const sections = document.querySelectorAll("main section[id]");
+  const navItems = document.querySelectorAll(".nav-links a");
 
-            ctx.fillStyle = light
-                ? "rgba(0, 142, 174, 0.35)"
-                : "rgba(0, 229, 255, 0.55)";
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
 
-            ctx.fill();
-
-            // Connect nearby particles
-            for (let j = index + 1; j < particles.length; j++) {
-                const other = particles[j];
-
-                const ox = particle.x - other.x;
-                const oy = particle.y - other.y;
-                const distance = Math.sqrt(ox * ox + oy * oy);
-
-                if (distance < 110) {
-                    ctx.beginPath();
-                    ctx.moveTo(particle.x, particle.y);
-                    ctx.lineTo(other.x, other.y);
-
-                    ctx.strokeStyle = light
-                        ? `rgba(0,142,174,${0.12 * (1 - distance / 110)})`
-                        : `rgba(0,229,255,${0.16 * (1 - distance / 110)})`;
-
-                    ctx.lineWidth = 0.7;
-                    ctx.stroke();
-                }
-            }
-        });
-    }
-
-    function animateParticles() {
-        drawParticles();
-        animationId = requestAnimationFrame(animateParticles);
-    }
-
-    if (!reducedMotion) {
-        resizeCanvas();
-        animateParticles();
-
-        window.addEventListener("resize", resizeCanvas);
-
-        window.addEventListener("mousemove", event => {
-            mouse.x = event.clientX;
-            mouse.y = event.clientY;
-        });
-
-        document.addEventListener("mouseleave", () => {
-            mouse.x = -1000;
-            mouse.y = -1000;
-        });
-
-        // Save resources when the browser tab is hidden
-        document.addEventListener("visibilitychange", () => {
-            if (document.hidden) {
-                cancelAnimationFrame(animationId);
-            } else {
-                animateParticles();
-            }
-        });
-    }
-
-
-    // 11. CONTACT FORM
-    const contactForm = document.getElementById("contactForm");
-
-    contactForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        const name = document.getElementById("visitorName").value.trim();
-        const email = document.getElementById("visitorEmail").value.trim();
-        const message = document.getElementById("visitorMessage").value.trim();
-
-        if (!name || !email || !message) {
-            alert("Please complete all fields.");
-            return;
-        }
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            alert("Please enter a valid email address.");
-            return;
-        }
-
-        const subject = encodeURIComponent(
-            "Portfolio Enquiry from " + name
+      navItems.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === `#${entry.target.id}`
         );
+      });
+    });
+  }, {
+    rootMargin: "-35% 0px -55% 0px"
+  });
 
-        const body = encodeURIComponent(
-            "Name: " + name +
-            "\nEmail: " + email +
-            "\n\nMessage:\n" + message
-        );
+  sections.forEach(section => sectionObserver.observe(section));
 
-        const mailto =
-            "mailto:sujithselvaraj2316@gmail.com" +
-            "?subject=" + subject +
-            "&body=" + body;
+  // 8. PROJECT CARD TILT — DESKTOP
+  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".project-card").forEach(card => {
+      card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
 
-        window.location.href = mailto;
+        const rotateY = (x - 0.5) * 7;
+        const rotateX = (0.5 - y) * 7;
+
+        card.style.transform =
+          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // 9. CURSOR GLOW
+  const glow = document.getElementById("cursorGlow");
+
+  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener("pointermove", event => {
+      glow.style.left = `${event.clientX}px`;
+      glow.style.top = `${event.clientY}px`;
+    }, { passive: true });
+  } else {
+    glow.style.display = "none";
+  }
+
+  // 10. PARTICLE BACKGROUND
+  const canvas = document.getElementById("particleCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let particles = [];
+  let width = 0;
+  let height = 0;
+  let animationFrame;
+
+  function resizeCanvas() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const count = Math.min(
+      45,
+      Math.floor(width / 28)
+    );
+
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.8 + 0.5,
+      speed: Math.random() * 0.25 + 0.08,
+      drift: (Math.random() - 0.5) * 0.25
+    }));
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, width, height);
+
+    const dark = root.dataset.theme === "dark";
+    const color = dark
+      ? "rgba(228,182,95,.38)"
+      : "rgba(180,122,25,.28)";
+
+    particles.forEach(particle => {
+      particle.y -= particle.speed;
+      particle.x += particle.drift;
+
+      if (particle.y < -5) {
+        particle.y = height + 5;
+        particle.x = Math.random() * width;
+      }
+
+      if (particle.x < -5) particle.x = width + 5;
+      if (particle.x > width + 5) particle.x = -5;
+
+      ctx.beginPath();
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.radius,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle = color;
+      ctx.fill();
     });
 
+    animationFrame = requestAnimationFrame(drawParticles);
+  }
 
-    // 12. AUTOMATIC COPYRIGHT YEAR
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+  resizeCanvas();
 
+  if (!reducedMotion) {
+    drawParticles();
+  }
 
-    console.log("🚀 Sujith Portfolio Initialized Successfully!");
+  window.addEventListener("resize", resizeCanvas);
+
+  // 11. CONTACT LINKS
+  // Email links use the user's email address directly.
+
+  // 12. CURRENT YEAR
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 
 });
