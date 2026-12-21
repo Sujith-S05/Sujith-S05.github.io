@@ -185,6 +185,8 @@ document.addEventListener("DOMContentLoaded", () => {
     new Date().getFullYear();
 
   // 8. CONTACT FORM - OPENS EMAIL APPLICATION
+
+  // 8. CONTACT FORM - REDIRECT TO WHATSAPP
   const contactForm = document.getElementById("contactForm");
 
   contactForm.addEventListener("submit", event => {
@@ -199,17 +201,22 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const subject = encodeURIComponent(
-      `Portfolio enquiry from ${name}`
-    );
+    // Replace this with your WhatsApp number.
+    // Include country code, without + or spaces.
+    const whatsappNumber = "91YOURNUMBER";
 
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    );
+    const whatsappMessage =
+      `Hello Sujith!\n\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n\n` +
+      `Message:\n${message}`;
 
-    window.location.href =
-      `mailto:sujithselvaraj2316@gmail.com?subject=${subject}&body=${body}`;
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
   });
+
 
   // 9. MOUSE FOLLOWING SPOTLIGHT
   const interactiveCards = document.querySelectorAll(
