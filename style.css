@@ -839,7 +839,153 @@ button {
 .project-link:hover {
     letter-spacing: 1px;
 }
+```css
+/* =================================
+   PATTUTHOZHAN ANIMATION COLLECTION
+================================= */
 
+.silk-project {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    animation: cardEntrance 1s ease both;
+    transition: transform .45s ease,
+                box-shadow .45s ease;
+}
+
+.silk-project:hover {
+    transform: translateY(-12px) scale(1.015);
+    box-shadow: 0 25px 55px rgba(53, 27, 63, .22);
+}
+
+/* Animated project background */
+
+.silk-visual {
+    position: relative;
+    overflow: hidden;
+    min-height: 210px;
+    padding: 30px;
+    color: white;
+    background:
+        radial-gradient(circle at 80% 20%,
+        rgba(232,169,40,.3), transparent 35%),
+        linear-gradient(135deg,#351B3F,#70466E);
+}
+
+.silk-visual::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    background: linear-gradient(
+        110deg,
+        transparent 40%,
+        rgba(255,255,255,.16) 50%,
+        transparent 60%
+    );
+    animation: silkShine 6s linear infinite;
+}
+
+/* Floating butterfly */
+
+.silk-orbit {
+    position: relative;
+    z-index: 2;
+    font-size: 48px;
+    display: inline-block;
+    animation: butterflyFloat 3s ease-in-out infinite;
+}
+
+/* Project heading */
+
+.silk-visual h3 {
+    position: relative;
+    z-index: 2;
+    color: #F4D58D;
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+/* Floating decoration */
+
+.silk-decoration {
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    font-size: 40px;
+    color: #E8A928;
+    animation: rotateStar 8s linear infinite;
+}
+
+/* Repository link */
+
+.silk-project .project-links a {
+    display: inline-block;
+    color: #351B3F;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.silk-project .project-links a:hover {
+    color: #D49315;
+    transform: translateX(7px);
+}
+
+/* Card entrance */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Silk shine */
+
+@keyframes silkShine {
+    from { transform: translateX(-40%) rotate(20deg); }
+    to { transform: translateX(40%) rotate(20deg); }
+}
+
+/* Butterfly movement */
+
+@keyframes butterflyFloat {
+    0%,100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(8deg);
+    }
+}
+
+/* Golden heading glow */
+
+@keyframes textGlow {
+    0%,100% { text-shadow: 0 0 3px #E8A928; }
+    50% { text-shadow: 0 0 18px #E8A928; }
+}
+
+/* Rotating star */
+
+@keyframes rotateStar {
+    to { transform: rotate(360deg); }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .silk-project,
+    .silk-orbit,
+    .silk-decoration,
+    .silk-visual::before,
+    .silk-visual h3 {
+        animation: none;
+        transition: none;
+    }
+}
+```
 /* EDUCATION */
 
 .timeline {
