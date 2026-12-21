@@ -4,17 +4,18 @@
 ===================================== */
 
 :root {
-    --bg: #070b16;
-    --bg-secondary: #0d1424;
-    --card: rgba(17, 27, 47, 0.78);
-    --text: #f3f7ff;
-    --muted: #9aa9c0;
-    --cyan: #00e5ff;
-    --blue: #427bff;
-    --border: rgba(0, 229, 255, 0.18);
-    --shadow: rgba(0, 229, 255, 0.13);
-    --header: rgba(7, 11, 22, 0.85);
+    --bg: #080D18;
+    --bg-secondary: #10182A;
+    --card: rgba(17, 28, 46, 0.88);
+    --text: #F5F7FF;
+    --muted: #A4B1C7;
+    --cyan: #00E5FF;
+    --blue: #5271FF;
+    --border: rgba(0, 229, 255, 0.25);
+    --shadow: rgba(0, 229, 255, 0.18);
+    --header: rgba(8, 13, 24, 0.92);
 }
+
 
 body.light {
     --bg: #f3f7fc;
