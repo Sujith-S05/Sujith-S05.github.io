@@ -17,17 +17,59 @@
 }
 
 
+/* PREMIUM ICE SILVER LIGHT THEME */
 body.light {
-    --bg: #f3f7fc;
-    --bg-secondary: #e9f0fa;
-    --card: rgba(255, 255, 255, 0.88);
-    --text: #101b30;
-    --muted: #53627a;
-    --cyan: #008eae;
-    --blue: #3865dc;
-    --border: rgba(0, 142, 174, 0.22);
-    --shadow: rgba(0, 100, 150, 0.12);
-    --header: rgba(243, 247, 252, 0.9);
+    --bg: #EAF0F4;
+    --bg-secondary: #F5F7F9;
+    --card: rgba(255, 255, 255, 0.92);
+    --text: #351B3F;
+    --muted: #746A78;
+
+    --cyan: #E8A928;
+    --blue: #6B3D78;
+    --border: rgba(53, 27, 63, 0.16);
+    --shadow: rgba(53, 27, 63, 0.12);
+    --header: rgba(234, 240, 244, 0.94);
+
+    background: #EAF0F4;
+    color: #351B3F;
+}
+
+body.light .btn-primary {
+    background: #351B3F;
+    color: #FFFFFF;
+}
+
+body.light .btn-primary:hover {
+    background: #E8A928;
+    color: #351B3F;
+}
+
+body.light .gradient-text {
+    background: linear-gradient(110deg, #351B3F, #E8A928);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.light .skill-card,
+body.light .project-card,
+body.light .glass-card,
+body.light .timeline-card {
+    background: #FFFFFF;
+    border-color: rgba(53, 27, 63, 0.15);
+}
+
+body.light .status-dot,
+body.light .online-dot {
+    background: #E8A928;
+    box-shadow: 0 0 12px rgba(232, 169, 40, 0.5);
+}
+
+body.light .skill-tags span {
+    color: #351B3F;
+    background: rgba(232, 169, 40, 0.12);
+    border-color: rgba(232, 169, 40, 0.4);
 }
 
 * {
