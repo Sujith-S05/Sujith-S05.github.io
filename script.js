@@ -211,4 +211,52 @@ document.addEventListener("DOMContentLoaded", () => {
       `mailto:sujithselvaraj2316@gmail.com?subject=${subject}&body=${body}`;
   });
 
+  // 9. MOUSE FOLLOWING SPOTLIGHT
+  const interactiveCards = document.querySelectorAll(
+    ".skill-card, .project-card, .education-card, " +
+    ".education-highlight, .achievement-card, .mini-card, .timeline-card"
+  );
+
+  interactiveCards.forEach(card => {
+    card.addEventListener("pointermove", event => {
+      const rect = card.getBoundingClientRect();
+
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      card.style.setProperty("--mouse-x", `${x}px`);
+      card.style.setProperty("--mouse-y", `${y}px`);
+    });
+  });
+
+  // 10. SUBTLE 3D CARD TILT ON DESKTOP
+  const tiltCards = document.querySelectorAll(
+    ".skill-card, .project-card, .education-card, .achievement-card"
+  );
+
+  const canHover = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches;
+
+  if (canHover) {
+    tiltCards.forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateY = (x - 0.5) * 7;
+        const rotateX = (0.5 - y) * 7;
+
+        card.style.transform =
+          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
 });
