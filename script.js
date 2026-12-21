@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Replace this with your WhatsApp number.
     // Include country code, without + or spaces.
-    const whatsappNumber = "91YOURNUMBER";
+    const whatsappNumber = "919363702706";
 
     const whatsappMessage =
       `Hello Sujith!\n\n` +
