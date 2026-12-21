@@ -2,502 +2,505 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Sujith S - Computer Science Engineering student and aspiring software developer.">
-  <title>Sujith S | Developer Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b16">
+    <meta name="description" content="Sujith S. - Computer Science Engineering Student, Developer and Technology Enthusiast.">
+    <title>Sujith S. | Developer Portfolio</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header class="header">
-  <a href="#home" class="logo">SUJITH<span></span></a>
-
-  <nav class="navbar" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <div class="header-actions">
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <i class="fas fa-moon"></i>
-    </button>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-      <i class="fas fa-bars"></i>
-    </button>
-  </div>
-</header>
-
-<main>
-
-<!-- HOME -->
-<section class="hero section" id="home">
-  <div class="hero-grid">
-    <div class="hero-content reveal">
-      <div class="availability">
-        <span class="status-dot"></span>
-        Available for learning and opportunities
-      </div>
-
-      <p class="hero-greeting">HELLO, WORLD! I'M</p>
-      <h1>Sujith <span>S</span></h1>
-
-      <h2>I'm a <span id="typingText">CSE Student</span></h2>
-
-      <p class="hero-description">
-        A passionate Computer Science Engineering student at MIT,
-        Anna University, interested in building creative solutions
-        through technology and software development.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">
-          Explore My Work <i class="fas fa-arrow-right"></i>
-        </a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
-      </div>
-
-      <div class="social-links">
-        <a href="https://github.com/Sujith-S05" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://linkedin.com/in/sujith14s" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <i class="fab fa-linkedin-in"></i>
-        </a>
-        <a href="mailto:sujithselvaraj2316@gmail.com" aria-label="Email">
-          <i class="fas fa-envelope"></i>
-        </a>
-      </div>
+    <div class="loader" id="loader">
+        <div class="loader-logo">S<span>.</span></div>
+        <div class="loader-line"></div>
+        <p>INITIALIZING PORTFOLIO...</p>
     </div>
 
-    <div class="hero-visual reveal">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
+    <canvas id="particles"></canvas>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="progress-bar" id="progressBar"></div>
 
-      <div class="profile-card">
-        <div class="profile-initials">S<span>.</span></div>
-        <h3>SUJITH S</h3>
-        <p>Computer Science Engineer</p>
-        <div class="profile-line"></div>
-        <span class="profile-location">
-          <i class="fas fa-location-dot"></i> Chennai, India
-        </span>
-      </div>
+    <!-- NAVIGATION -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#home" class="logo">SUJITH<span>.</span></a>
 
-      <div class="floating-tag tag-one">
-        <i class="fab fa-python"></i> Python
-      </div>
-      <div class="floating-tag tag-two">
-        <i class="fab fa-react"></i> React
-      </div>
-      <div class="floating-tag tag-three">
-        <i class="fas fa-code"></i> Developer
-      </div>
-    </div>
-  </div>
-</section>
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
 
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="section-heading reveal">
-    <p class="section-label">GET TO KNOW ME</p>
-    <h2>About <span>Me</span></h2>
-    <p>A little introduction about my journey.</p>
-  </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
 
-  <div class="about-grid">
-    <div class="glass-card about-main reveal">
-      <h3>Who Am I?</h3>
-      <p>
-        I'm Sujith S., a second-year B.E. Computer Science and Engineering
-        student at Madras Institute of Technology, Anna University.
-      </p>
-      <p>
-        I enjoy exploring programming, web development, databases,
-        and software engineering. I believe in learning by building
-        real-world projects and continuously improving my skills.
-      </p>
-      <p>
-        My goal is to become a skilled software developer and create
-        useful, accessible, and innovative technology solutions.
-      </p>
-    </div>
+            <button class="theme-toggle" id="themeToggle"
+                    aria-label="Toggle theme">☀</button>
+        </nav>
+    </header>
 
-    <div class="about-side">
-      <div class="glass-card info-card reveal">
-        <i class="fas fa-graduation-cap"></i>
-        <div>
-          <h4>Education</h4>
-          <p>B.E. Computer Science Engineering</p>
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero section" id="home">
+            <div class="container hero-grid">
+
+                <div class="hero-content reveal">
+                    <span class="availability">
+                        <span class="status-dot"></span>
+                        AVAILABLE FOR LEARNING & OPPORTUNITIES
+                    </span>
+
+                    <p class="hero-intro">HELLO, I'M</p>
+
+                    <h1>
+                        Sujith <span class="gradient-text">S.</span>
+                    </h1>
+
+                    <h2 class="role-line">
+                        I'm a <span id="typingText"></span><span class="cursor">|</span>
+                    </h2>
+
+                    <p class="hero-description">
+                        A Computer Science Engineering student passionate
+                        about building innovative digital experiences,
+                        exploring modern technologies and solving
+                        real-world problems through code.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            Explore Projects ↗
+                        </a>
+
+                        <a href="resume.pdf" class="btn btn-outline"
+                           download>
+                            Download Resume ↓
+                        </a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/Sujith-S05"
+                           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+                        <a href="https://linkedin.com/in/sujith14s"
+                           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+
+                        <a href="mailto:sujithselvaraj2316@gmail.com">
+                            Email ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="profile-card">
+                        <div class="profile-top">
+                            <span class="online-dot"></span>
+                            <span>DEVELOPER PROFILE</span>
+                        </div>
+
+                        <div class="profile-avatar">S<span>.</span></div>
+
+                        <h3>Sujith S.</h3>
+                        <p>Computer Science Engineer</p>
+
+                        <div class="profile-divider"></div>
+
+                        <div class="profile-info">
+                            <span>LOCATION</span>
+                            <strong>India 🇮🇳</strong>
+                        </div>
+
+                        <div class="profile-info">
+                            <span>FOCUS</span>
+                            <strong>Software Development</strong>
+                        </div>
+
+                        <div class="profile-info">
+                            <span>STATUS</span>
+                            <strong class="cyan-text">Learning & Building</strong>
+                        </div>
+
+                        <div class="floating-code">&lt;/&gt;</div>
+                        <div class="floating-symbol">{ }</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="#about" class="scroll-indicator">
+                SCROLL TO EXPLORE ↓
+            </a>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-tag">01 / ABOUT ME</span>
+                    <h2>Turning Ideas Into <span class="gradient-text">Reality.</span></h2>
+                    <p>Discover my journey, interests and ambitions.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card glass-card reveal">
+                        <h3>Who Am I?</h3>
+
+                        <p>
+                            I'm Sujith S., a second-year B.E. Computer Science
+                            and Engineering student at Madras Institute of
+                            Technology, Anna University.
+                        </p>
+
+                        <p>
+                            I enjoy programming, web development and exploring
+                            emerging technologies. My goal is to become a
+                            skilled software developer and create technology
+                            that makes a difference.
+                        </p>
+
+                        <p>
+                            I believe in continuous learning, practical
+                            experience and turning every challenge into
+                            an opportunity to grow.
+                        </p>
+                    </div>
+
+                    <div class="about-highlight reveal">
+                        <div class="highlight-box">
+                            <span class="highlight-icon">💻</span>
+                            <h3>Development</h3>
+                            <p>Building practical applications.</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <span class="highlight-icon">🚀</span>
+                            <h3>Innovation</h3>
+                            <p>Exploring modern technologies.</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <span class="highlight-icon">🎯</span>
+                            <h3>Growth</h3>
+                            <p>Learning and improving every day.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-tag">02 / TECH STACK</span>
+                    <h2>My <span class="gradient-text">Skills.</span></h2>
+                    <p>Technologies I'm learning and working with.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card reveal">
+                        <span>01</span>
+                        <h3>Programming</h3>
+                        <div class="skill-tags">
+                            <span>C</span><span>Java</span>
+                            <span>JavaScript</span><span>Python</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <span>02</span>
+                        <h3>Frontend</h3>
+                        <div class="skill-tags">
+                            <span>HTML</span><span>CSS</span>
+                            <span>JavaScript</span><span>React</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <span>03</span>
+                        <h3>Backend & Database</h3>
+                        <div class="skill-tags">
+                            <span>FastAPI</span><span>Node.js</span>
+                            <span>PostgreSQL</span><span>MongoDB</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <span>04</span>
+                        <h3>Tools & Platforms</h3>
+                        <div class="skill-tags">
+                            <span>Git</span><span>GitHub</span>
+                            <span>VS Code</span><span>Linux</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-tag">03 / MY WORK</span>
+                    <h2>Featured <span class="gradient-text">Projects.</span></h2>
+                    <p>Some of the projects I've developed and explored.</p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project-card reveal">
+                        <div class="project-visual civic-visual">
+                            <span>01</span>
+                            <div class="project-symbol">🏙️</div>
+                            <p>CIVICCARE</p>
+                        </div>
+
+                        <div class="project-content">
+                            <span class="project-category">FULL STACK DEVELOPMENT</span>
+                            <h3>CivicCare</h3>
+
+                            <p>
+                                A smart community issue reporting and
+                                management platform that helps citizens
+                                report civic problems and track their
+                                resolution.
+                            </p>
+
+                            <div class="skill-tags">
+                                <span>FastAPI</span>
+                                <span>PostgreSQL</span>
+                                <span>Tailwind CSS</span>
+                            </div>
+
+                            <a href="https://github.com/Sujith-S05/Civic-care-"
+                               target="_blank" rel="noopener noreferrer"
+                               class="project-link">
+                                View Project ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-visual journal-visual">
+                            <span>02</span>
+                            <div class="project-symbol">⚡</div>
+                            <p>FULL STACK JOURNAL</p>
+                        </div>
+
+                        <div class="project-content">
+                            <span class="project-category">LEARNING & DEVELOPMENT</span>
+                            <h3>Full Stack Technologies</h3>
+
+                            <p>
+                                A learning journal documenting full stack
+                                development tools, environment setup,
+                                technologies and practical exercises.
+                            </p>
+
+                            <div class="skill-tags">
+                                <span>HTML</span>
+                                <span>JavaScript</span>
+                                <span>GitHub</span>
+                            </div>
+
+                            <a href="https://github.com/Sujith-S05/Full-Stack-Technologies"
+                               target="_blank" rel="noopener noreferrer"
+                               class="project-link">
+                                View Project ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-visual future-visual">
+                            <span>03</span>
+                            <div class="project-symbol">🚀</div>
+                            <p>COMING SOON</p>
+                        </div>
+
+                        <div class="project-content">
+                            <span class="project-category">FUTURE PROJECT</span>
+                            <h3>More Coming Soon</h3>
+
+                            <p>
+                                Exploring new ideas and building innovative
+                                projects using modern software development
+                                technologies.
+                            </p>
+
+                            <div class="skill-tags">
+                                <span>Innovation</span>
+                                <span>Development</span>
+                            </div>
+
+                            <a href="https://github.com/Sujith-S05"
+                               target="_blank" rel="noopener noreferrer"
+                               class="project-link">
+                                Explore GitHub ↗
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section" id="education">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-tag">04 / EDUCATION</span>
+                    <h2>My Academic <span class="gradient-text">Journey.</span></h2>
+                </div>
+
+                <div class="timeline">
+
+                    <div class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">CURRENTLY PURSUING</span>
+                            <h3>B.E. Computer Science and Engineering</h3>
+                            <h4>Madras Institute of Technology</h4>
+                            <p>Anna University | Second Year</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">DIPLOMA</span>
+                            <h3>Diploma</h3>
+                            <h4>Muthayammal Polytechnic College</h4>
+                            <p>Academic Percentage: 98.57%</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">SCHOOL EDUCATION</span>
+                            <h3>Classes 10 & 12</h3>
+                            <h4>AIM Matric Higher Secondary School</h4>
+                            <p>School Education</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-tag">05 / GET IN TOUCH</span>
+                    <h2>Let's Build Something <span class="gradient-text">Great.</span></h2>
+                    <p>Have an idea, opportunity or project? Let's connect.</p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-info glass-card reveal">
+                        <h3>Contact Information</h3>
+                        <p>Feel free to reach out through email or social media.</p>
+
+                        <a href="mailto:sujithselvaraj2316@gmail.com"
+                           class="contact-item">
+                            <span>✉️</span>
+                            <div>
+                                <small>EMAIL</small>
+                                <strong>sujithselvaraj2316@gmail.com</strong>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/Sujith-S05"
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-item">
+                            <span>💻</span>
+                            <div>
+                                <small>GITHUB</small>
+                                <strong>Sujith-S05</strong>
+                            </div>
+                        </a>
+
+                        <a href="https://linkedin.com/in/sujith14s"
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-item">
+                            <span>🔗</span>
+                            <div>
+                                <small>LINKEDIN</small>
+                                <strong>Connect with me</strong>
+                            </div>
+                        </a>
+                    </div>
+
+                    <form class="contact-form glass-card reveal"
+                          id="contactForm">
+
+                        <h3>Send a Message</h3>
+
+                        <label for="visitorName">Your Name</label>
+                        <input type="text" id="visitorName"
+                               placeholder="Enter your name" required>
+
+                        <label for="visitorEmail">Your Email</label>
+                        <input type="email" id="visitorEmail"
+                               placeholder="Enter your email" required>
+
+                        <label for="visitorMessage">Message</label>
+                        <textarea id="visitorMessage"
+                                  placeholder="Write your message..."
+                                  rows="5" required></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Send Message ↗
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#home" class="logo">SUJITH<span>.</span></a>
+
+            <p>Designed & Built with passion by Sujith S.</p>
+
+            <p class="copyright">
+                © <span id="year"></span> Sujith S. All Rights Reserved.
+            </p>
         </div>
-      </div>
+    </footer>
 
-      <div class="glass-card info-card reveal">
-        <i class="fas fa-university"></i>
-        <div>
-          <h4>Institution</h4>
-          <p>MIT, Anna University</p>
-        </div>
-      </div>
+    <button id="backToTop" class="back-to-top"
+            aria-label="Back to top">↑</button>
 
-      <div class="glass-card info-card reveal">
-        <i class="fas fa-laptop-code"></i>
-        <div>
-          <h4>Interests</h4>
-          <p>Full Stack Development & Software Engineering</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section" id="skills">
-  <div class="section-heading reveal">
-    <p class="section-label">WHAT I WORK WITH</p>
-    <h2>Technical <span>Skills</span></h2>
-    <p>Technologies I have learned and continue to explore.</p>
-  </div>
-
-  <div class="skills-grid">
-
-    <div class="glass-card skill-card reveal">
-      <i class="fas fa-code"></i>
-      <h3>Programming</h3>
-      <div class="skill-tags">
-        <span>C</span><span>C++</span><span>Java</span><span>Python</span>
-      </div>
-    </div>
-
-    <div class="glass-card skill-card reveal">
-      <i class="fas fa-globe"></i>
-      <h3>Frontend Development</h3>
-      <div class="skill-tags">
-        <span>HTML</span><span>CSS</span><span>JavaScript</span>
-        <span>React</span><span>Angular</span>
-      </div>
-    </div>
-
-    <div class="glass-card skill-card reveal">
-      <i class="fas fa-server"></i>
-      <h3>Backend Development</h3>
-      <div class="skill-tags">
-        <span>Python</span><span>FastAPI</span>
-        <span>Node.js</span><span>Express.js</span>
-      </div>
-    </div>
-
-    <div class="glass-card skill-card reveal">
-      <i class="fas fa-database"></i>
-      <h3>Database</h3>
-      <div class="skill-tags">
-        <span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span>
-      </div>
-    </div>
-
-    <div class="glass-card skill-card reveal">
-      <i class="fas fa-tools"></i>
-      <h3>Tools</h3>
-      <div class="skill-tags">
-        <span>Git</span><span>GitHub</span><span>VS Code</span>
-      </div>
-    </div>
-
-    <div class="glass-card skill-card reveal">
-      <i class="fas fa-book"></i>
-      <h3>Core Concepts</h3>
-      <div class="skill-tags">
-        <span>DSA</span><span>DBMS</span><span>OOP</span>
-        <span>Software Engineering</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section" id="projects">
-  <div class="section-heading reveal">
-    <p class="section-label">MY WORK</p>
-    <h2>Featured <span>Projects</span></h2>
-    <p>Some of the projects I have worked on.</p>
-  </div>
-
-  <div class="filter-buttons reveal">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="web">Web Development</button>
-    <button class="filter-btn" data-filter="academic">Academic</button>
-  </div>
-
-  <div class="projects-grid">
-
-    <article class="glass-card project-card reveal" data-category="web">
-      <div class="project-icon"><i class="fas fa-city"></i></div>
-      <span class="project-type">WEB DEVELOPMENT</span>
-      <h3>CivicCare</h3>
-      <p>
-        A smart community issue reporting and management system
-        designed to help citizens report local problems and track
-        complaint progress.
-      </p>
-      <div class="project-tags">
-        <span>Python</span><span>FastAPI</span>
-        <span>PostgreSQL</span><span>Tailwind CSS</span>
-      </div>
-      <a href="https://github.com/Sujith-S05/Civic-care-" target="_blank" rel="noopener noreferrer" class="project-link">
-        View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-      </a>
-    </article>
-
-    <article class="glass-card project-card reveal" data-category="academic">
-      <div class="project-icon"><i class="fas fa-book-open"></i></div>
-      <span class="project-type">ACADEMIC JOURNAL</span>
-      <h3>Full Stack Technologies</h3>
-      <p>
-        A weekly learning journal documenting full stack development
-        concepts, tools, environment setup, and practical exercises.
-      </p>
-      <div class="project-tags">
-        <span>HTML</span><span>CSS</span>
-        <span>JavaScript</span><span>GitHub</span>
-      </div>
-      <a href="https://github.com/Sujith-S05/Full-Stack-Technologies" target="_blank" rel="noopener noreferrer" class="project-link">
-        View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-      </a>
-    </article>
-
-    <article class="glass-card project-card reveal" data-category="web">
-      <div class="project-icon"><i class="fas fa-leaf"></i></div>
-      <span class="project-type">UPCOMING PROJECT</span>
-      <h3>Sericulture Management</h3>
-      <p>
-        An upcoming project idea focused on using digital technology
-        to support sericulture activities and management.
-      </p>
-      <div class="project-tags">
-        <span>Full Stack</span><span>Database</span><span>Web Development</span>
-      </div>
-      <span class="project-link">Currently Planning</span>
-    </article>
-
-  </div>
-</section>
-
-<!-- GITHUB -->
-<section class="section" id="github">
-  <div class="section-heading reveal">
-    <p class="section-label">MY CODING JOURNEY</p>
-    <h2>GitHub <span>Activity</span></h2>
-    <p>Explore my repositories and contribution activity.</p>
-  </div>
-
-  <div class="glass-card github-card reveal">
-    <div class="github-heading">
-      <i class="fab fa-github"></i>
-      <h3>GitHub Statistics</h3>
-    </div>
-
-    <img
-      class="github-stats-image"
-      src="https://github-readme-stats.vercel.app/api?username=Sujith-S05&show_icons=true&theme=tokyonight&hide_border=true"
-      alt="GitHub statistics"
-      loading="lazy"
-    >
-
-    <img
-      class="github-stats-image"
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sujith-S05&layout=compact&theme=tokyonight&hide_border=true"
-      alt="Most used programming languages"
-      loading="lazy"
-    >
-
-    <h3 class="contribution-title">Contribution Activity</h3>
-    <img
-      class="contribution-image"
-      src="https://ghchart.rshah.org/22d3ee/Sujith-S05"
-      alt="GitHub contribution graph"
-      loading="lazy"
-    >
-
-    <a href="https://github.com/Sujith-S05" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-      Visit My GitHub <i class="fas fa-arrow-right"></i>
-    </a>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section class="section" id="education">
-  <div class="section-heading reveal">
-    <p class="section-label">MY BACKGROUND</p>
-    <h2>Education <span>Journey</span></h2>
-  </div>
-
-  <div class="timeline">
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="glass-card timeline-content">
-        <span class="timeline-date">Currently Pursuing</span>
-        <h3>B.E. Computer Science and Engineering</h3>
-        <h4>Madras Institute of Technology</h4>
-        <p>Anna University, Chennai</p>
-        <span class="education-badge">Second Year</span>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="glass-card timeline-content">
-        <span class="timeline-date">Completed</span>
-        <h3>Diploma</h3>
-        <h4>Muthayammal Polytechnic College</h4>
-        <p>Percentage: 98.57%</p>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="glass-card timeline-content">
-        <span class="timeline-date">School Education</span>
-        <h3>10th & 12th Standard</h3>
-        <h4>AIM Matric Higher Secondary School</h4>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="glass-card achievement-card reveal">
-    <i class="fas fa-award"></i>
-    <div>
-      <h3>Achievement</h3>
-      <p>English Typewriting – Lower Grade</p>
-    </div>
-  </div>
-</section>
-
-<!-- RESUME -->
-<section class="section" id="resume">
-  <div class="glass-card resume-card reveal">
-    <div>
-      <p class="section-label">MY PROFILE</p>
-      <h2>Interested in my <span>Resume?</span></h2>
-      <p>
-        Download my resume to explore my education, skills,
-        projects, and achievements.
-      </p>
-    </div>
-
-    <!-- Replace resume.pdf with your actual resume filename -->
-    <a href="resume.pdf" class="btn btn-primary" download>
-      <i class="fas fa-download"></i> Download Resume
-    </a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <div class="section-heading reveal">
-    <p class="section-label">LET'S CONNECT</p>
-    <h2>Get In <span>Touch</span></h2>
-    <p>Have an opportunity, idea, or project? Feel free to contact me.</p>
-  </div>
-
-  <div class="contact-grid">
-
-    <div class="contact-info reveal">
-      <div class="glass-card contact-detail">
-        <i class="fas fa-envelope"></i>
-        <div>
-          <h4>Email</h4>
-          <a href="mailto:sujithselvaraj2316@gmail.com">sujithselvaraj2316@gmail.com</a>
-        </div>
-      </div>
-
-      <div class="glass-card contact-detail">
-        <i class="fab fa-github"></i>
-        <div>
-          <h4>GitHub</h4>
-          <a href="https://github.com/Sujith-S05" target="_blank" rel="noopener noreferrer">github.com/Sujith-S05</a>
-        </div>
-      </div>
-
-      <div class="glass-card contact-detail">
-        <i class="fab fa-linkedin"></i>
-        <div>
-          <h4>LinkedIn</h4>
-          <a href="https://linkedin.com/in/sujith14s" target="_blank" rel="noopener noreferrer">linkedin.com/in/sujith14s</a>
-        </div>
-      </div>
-
-      <div class="contact-buttons">
-        <a href="mailto:sujithselvaraj2316@gmail.com" class="btn btn-primary">
-          <i class="fas fa-envelope"></i> Send Email
-        </a>
-        <!-- Add your WhatsApp number to this link -->
-        <a href="https://wa.me/919363702706" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          <i class="fab fa-whatsapp"></i> WhatsApp
-        </a>
-      </div>
-    </div>
-
-    <form class="glass-card contact-form reveal" id="contactForm">
-      <label for="name">Your Name</label>
-      <input type="text" id="name" placeholder="Enter your name" required>
-
-      <label for="email">Your Email</label>
-      <input type="email" id="email" placeholder="Enter your email" required>
-
-      <label for="subject">Subject</label>
-      <input type="text" id="subject" placeholder="Enter subject" required>
-
-      <label for="message">Message</label>
-      <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
-
-      <button type="submit" class="btn btn-primary form-submit">
-        Send Message <i class="fas fa-paper-plane"></i>
-      </button>
-
-      <p class="form-note">This form opens WhatsApp to send your message.</p>
-    </form>
-
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-content">
-    <a href="#home" class="logo">SUJITH<span></span></a>
-    <p>Designed & Built with passion by Sujith S</p>
-
-    <div class="footer-links">
-      <a href="https://github.com/Sujith-S05" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://linkedin.com/in/sujith14s" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:sujithselvaraj2316@gmail.com">Email</a>
-    </div>
-
-    <p class="copyright">
-      © <span id="currentYear"></span> Sujith S. All Rights Reserved.
-    </p>
-  </div>
-</footer>
-
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-  <i class="fas fa-arrow-up"></i>
-</button>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
